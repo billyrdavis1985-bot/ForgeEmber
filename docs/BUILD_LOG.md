@@ -536,4 +536,5 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
   - **Drafter result:** now 60 recorded trails, 18 drafts, none rejected, $0.0050 in all. It still said 23 trails as of Nov 26.
   - **Voicemail row:** 7 voicemails, not 4, right in every Gate A run since Nov 26.
 - **Added:** the skeptic ablation (Gate C, Nov 23), which the review asked for and the README had left out. With the skeptic off, the same 13 items stayed at 100% at half the cost, and it changed 0 of 13 decisions.
+- **Usage scope (Billy, Nov 29):** the Usage page's all-models view shows no Muse Spark usage counting toward the $10, so the Ember-filtered figures we reconciled against are the whole of it. Recorded in the README's Budget section and `META_API_NOTES.md` §13.
 - **Spend:** none.

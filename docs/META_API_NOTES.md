@@ -172,6 +172,7 @@ Sources: https://dev.meta.ai/docs/muse-code/auth, https://dev.meta.ai/docs/muse-
 - **Subscription: a separate flat monthly plan,** billed through Accounts Center, with its own 5-hour and weekly allowances. "The subscription applies to the Muse Code API key that is automatically connected in the Muse Code CLI onboarding process... Any additional API keys you create under your Meta Model API account will be billed through pay-as-you-go."
 - **Muse Code's default model is `muse-spark-1.2`** at $1.25 input / $4.25 output per 1M tokens, which is 12.5× Ember's input price and 8.5× its output price. Ember is available in Muse Code on pay-as-you-go and every plan (`--model muse-ember-1.0` or `/models`).
 - **UNVERIFIED: whether hackathon promotional credits apply to Muse Code usage.** No Meta page covers promotional credits. Ask the organizers. Until then, assume pay-as-you-go Muse Code usage draws on the same $10, and that our ledger can't see it.
+- **Observed (Nov 29): no Muse Spark usage on our API account.** Billy checked the Usage page's all-models view: it shows no Muse Spark usage (our Muse Code sessions) counting toward the $10. The Ember-filtered figures we reconcile against are therefore the whole of it.
 - `/export trajectory` writes the full session log as JSON (`--out <path>`, and `--redacted` to scrub secret-shaped strings). `/export transcript` writes a .txt. Source: https://dev.meta.ai/docs/muse-code/interactive
 
 ## 14. Token counting
