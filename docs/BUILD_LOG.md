@@ -538,3 +538,16 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Added:** the skeptic ablation (Gate C, Nov 23), which the review asked for and the README had left out. With the skeptic off, the same 13 items stayed at 100% at half the cost, and it changed 0 of 13 decisions.
 - **Usage scope (Billy, Nov 29):** the Usage page's all-models view shows no Muse Spark usage counting toward the $10, so the Ember-filtered figures we reconciled against are the whole of it. Recorded in the README's Budget section and `META_API_NOTES.md` §13.
 - **Spend:** none.
+
+---
+
+## 2026-11-29: a check before the final PR
+
+**Who:** Claude, at Billy's request. Offline, no live calls.
+
+- **Added:** `scripts/preflight.py`, the last Dec 1 step in `docs/SUBMISSION.md`. It runs 11 offline checks that touch only committed files (never `var/` or `.env`).
+  - **Filled in:** the video link replaces the README placeholder; ⟨$Z⟩ and the README Budget row match the ledger; the Usage screenshot is a PNG; the Muse Code trajectory parses.
+  - **Consistent:** the budget block, the submission trace, the summary and the usage trajectory match `traces/calls.jsonl`; the last reconciliation comes after the last call, with the ledger at or above Meta; nothing is left open and spend is under the cap; `site/` matches a fresh build; the secrets scan finds nothing in the README, `traces/` or `site/`.
+- **Today:** 7 of 11 pass. The 4 that fail are the Dec 1 items: the video link, ⟨$Z⟩, the screenshot and the trajectory.
+- **Found while building it:** a secrets scan that includes `docs/` flags two lines there. They describe the auth-header pattern and contain no key, so the check scans what runs and exports write, plus the README. It also now fails, rather than passing, when there is nothing to scan.
+- **Spend:** none.
