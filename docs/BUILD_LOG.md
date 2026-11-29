@@ -551,3 +551,17 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Today:** 7 of 11 pass. The 4 that fail are the Dec 1 items: the video link, ⟨$Z⟩, the screenshot and the trajectory.
 - **Found while building it:** a secrets scan that includes `docs/` flags two lines there. They describe the auth-header pattern and contain no key, so the check scans what runs and exports write, plus the README. It also now fails, rather than passing, when there is nothing to scan.
 - **Spend:** none.
+
+---
+
+## 2026-11-29: footage for a 3:00 video with an AI voice
+
+**Who:** Claude, from Billy's plan for the video: mostly AI, exactly 3 minutes, showing the work in motion. Offline, no live calls.
+
+- **Footage:** `scripts/video/render_clips.js` renders 10 segments from the replay site, the real product built from recorded live runs, as 1920×1080 frames at 30 fps.
+  - **Motion:** scrolling, highlights on what the narration is about, sections opening, and the recorded screen-capture video playing inside its trail. The vm-005 voicemail player advances with the real voicemail sentence laid underneath.
+  - **Exact lengths:** rendering frame by frame gives each clip its exact length, so the full cut is exactly 180.000 s.
+- **Voice:** `scripts/video/mix_voice.py` lays each AI-voice line at its segment's start and refuses any line that would overrun, so the mix can't pass 3:00.
+- **Plan:** `docs/SUBMISSION.md`'s video section is rewritten for this format: the timeline, narration sized to each segment, which shots can be swapped for a live capture or an AI scene of the same length, and rules for the AI parts (real product screens only, licensed voices and music, nothing on the Meta API account, a disclosure line).
+- **Found:** the site's audio players load lazily (`preload="none"`), so seeking one waited forever. The renderer now loads the media first and times out instead of hanging. A player set to play in headless Chromium stalls at 0:00, so the clip seeks a paused player instead.
+- **Spend:** none.
