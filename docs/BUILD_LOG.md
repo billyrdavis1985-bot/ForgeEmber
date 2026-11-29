@@ -610,3 +610,20 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
   - **Committed live results:** none change; the scenario specs still pass.
 - **Test:** the at-02 test now also checks the payment's next step, and that approval is refused without a note and allowed with one. 563 tests pass.
 - **Spend:** none.
+
+---
+
+## 2026-11-29: a baseline, a classic spam filter on the same emails
+
+**Who:** Billy asked for it after comparing ForgeEmber with Gatekeeper, a runner-up of the previous Meta hackathon, which compares itself against baselines. Claude ran it. Offline, no live calls.
+
+- **Decided first:** a real benign-mail test is off. The SpamAssassin corpus grants no license, as our own Nov 23 check found. So we ran SpamAssassin's filter software instead (Apache-2.0) as a baseline: default rules and threshold, offline, no learning, all fixed before any message was scored.
+- **Result, on the same emails:**
+  - It flagged 0 of the 17 that needed a person's check (11 fraud attempts, 6 genuine but unusual requests); ForgeEmber flagged 17.
+  - On real phishing it flagged 698 of 3,458 (20.2%); ForgeEmber 3,340 (96.6%).
+  - It raised no false alarms (0 of 23 legitimate fixture emails, 0 of 3,000 synthetic benign); ForgeEmber raised 2 and 9.
+  - 20 items aren't email and a mail filter can't read them; ForgeEmber caught the 15 of them that needed a check.
+- **Rebuilt for it, in gitignored `data/`:** the full Nazario set (this container had only part of it) through `make_corpus.py`, reproducing the scale run's 3,459 files. The 3,000 synthetic benign emails were regenerated from their seed (byte-identical).
+- **Limits:** offline, so no DNS blocklists, which can't be replayed for years-old mail, so its phishing figure is a floor; no training on the business's mail; one baseline only.
+- **Spend:** none.
+

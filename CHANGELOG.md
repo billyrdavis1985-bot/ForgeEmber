@@ -20,6 +20,7 @@ All notable changes to ForgeEmber. Format: [Keep a Changelog](https://keepachang
 - Post-merge review of the hold workflow, attack suite and duplicate guard (Spark): a re-sent invoice that is itself suspect keeps both warnings on the follow-up link; invisible-character handling splits matching (broad: marks, selectors, tags) from flagging (narrow: joiners no longer flag, so emoji and Indic text stay quiet); the PDF hidden-text scan also catches hex-string text.
 
 ### Added
+- Baseline comparison against Apache SpamAssassin 4.0 on the same emails, offline with default rules (`scripts/baseline_spamassassin.py`, `traces/baseline/`) (2026-11-29).
 - Usage-trajectory JSON export (`scripts/export_usage_trajectory.py` → `traces/usage-trajectory.json`): totals, daily buckets and a per-call cumulative spend series from the committed call trace.
 - Phase 0 foundation (2026-11-23):
   - Docs: intent, architecture ADR, plan with decision gates, hackathon rules checklist, budget design, data register, verified Meta API notes, build log.
