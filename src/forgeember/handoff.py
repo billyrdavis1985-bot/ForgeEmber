@@ -348,9 +348,25 @@ def followup_step(
     both_waiting: bool = False,
 ) -> Step:
     """The linked hold's new next step, by what the follow-up claims changed: new bank details
-    mean a call on the number on file; a new amount means checking the revised charge."""
+    mean a call on the number on file; a new amount means checking the revised charge. A
+    follow-up that claims no change but is itself risky (a lookalike sender chasing the
+    invoice, say) leaves the invoice as it was, and the hold now needs a check before paying."""
     vendor = baselines.vendor_by_id(hold.vendor_id)
     ref = followup.invoice_ref
+    if not followup.changes:
+        confirm = (
+            f"confirm the invoice with {vendor.name} {_on_file(vendor)}"
+            if vendor is not None
+            else "confirm the invoice through a contact you already have for them"
+        )
+        rated = result.decision.risk.value.upper() if result.decision else "risky"
+        return Step(
+            f"{channel_of(result)} about invoice {ref} was itself rated {rated}: don't act on "
+            f"anything it asks. Before paying, {confirm}, and pay only the account on file.",
+            needs_verification=True,
+            draft_vendor_id=vendor.vendor_id if vendor else None,
+            issue=f"a suspicious message about invoice {ref}",
+        )
     if "bank_details" in followup.changes:
         step = bank_step(result, vendor, ref=f" for invoice {ref}")
         if "amount" in followup.changes:

@@ -13,6 +13,7 @@ All notable changes to ForgeEmber. Format: [Keep a Changelog](https://keepachang
 - 13 fictional labeled fixtures with a deterministic generator.
 
 ### Fixed
+- A risky message about a waiting invoice that claims no change (for example a lookalike domain chasing it) no longer leaves that payment saying "approve when it's due": its next step says what to check, and approving it needs a record of the check (2026-11-29).
 - A payment request that triage misfiles as ordinary mail keeps its payment hold (2026-11-28). Code reads the text too (`moneytext.py`): an IBAN, a labelled account number, or a request to pay an amount or an invoice keeps the message on a money route, and account details said to be new add the bank-change hold. Raise-only. Before, all 9 email-only money fixtures lost their hold under a wrong route (36 of 120 misfilings); now none does.
 - Cache-savings report no longer credits savings on malformed usage billed at the full rate.
 - Post-merge review of Phase 1 (Spark): the token-count call is reserved and settled like any other call; document extraction runs whenever a document part exists; a verified invoice forces the invoice category (a triage bank-change claim is preserved); media code cannot see is MEDIUM at minimum; a benign risk verdict no longer erases verified triage signals; missing bank details on a money item is MEDIUM; prompt facts name the organization and executives; email headers are a citable part; the dead always-skeptic branch is removed.
