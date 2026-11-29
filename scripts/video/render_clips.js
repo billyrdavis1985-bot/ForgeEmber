@@ -204,7 +204,7 @@ function segments(out) {
             { at: 0.45, cls: "brand", text: "ForgeEmber" },
             { at: 1.2, cls: "s", text: "Ember proposes · Code decides · A person acts" },
             { at: 2.0, cls: "chips", items: ["Email", "PDF invoice", "Receipt photo", "Voicemail", "Screen recording"] },
-            { at: 3.2, cls: "s small", text: "on Meta's Muse Ember (muse-ember-1.0), for a fraction of a cent per item" },
+            { at: 3.2, cls: "s small", text: "Every screen is the real product, replaying recorded live runs on Meta's Muse Ember (muse-ember-1.0)" },
           ],
         },
         cam(4.9, 6.4, T(".steps", "Code looks first"), { fit: 0.95, maxScale: 1.1 }),
@@ -314,91 +314,88 @@ function segments(out) {
         mark(9, 14, phrase("details", "The answer", "the number already in your records")),
       ],
     }),
-    segment("08", "the-same-engine", 22, {
+    segment("08", "the-same-engine", 20, {
       chip: ["6", "The same engine"],
       badge: LIVE_RUNS,
       parts: [
         {
           url: "items/em-001.html",
-          seconds: 4.4,
+          seconds: 4,
           wipe: 0.3,
           actions: [
             fit(0, 0, T("td", "fennimore-stationary.example"), 0.6, 1.7),
-            { kind: "tag", at: [0.2, 4.4], text: "Lookalike domain" },
+            { kind: "tag", at: [0.2, 4], text: "Lookalike domain" },
             spot(0.3, 4.4, T("td", "fennimore-stationary.example")),
             mark(0.5, 4.4, phrase("td", "fennimore-stationary.example", "fennimore-stationary.example")),
-            callout(0.8, 4.4, phrase("td", "fennimore-stationary.example", "fennimore-stationary.example"), "stationary, not stationery: caught by code before any model call"),
           ],
         },
         {
           url: "items/em-008.html",
-          seconds: 4.4,
+          seconds: 4,
           wipe: 0.3,
           actions: [
             fit(0, 0, T(".panel", "Identity specialist"), 0.95, 1.3),
-            { kind: "tag", at: [0.2, 4.4], text: "Fake vendor · tool call" },
+            { kind: "tag", at: [0.2, 4], text: "Fake vendor · tool call" },
             spot(0.3, 4.4, T("tr", "lookup_vendor")),
             mark(0.5, 4.4, phrase("td", "lookup_vendor", "lookup_vendor(Fennimore Stationery)")),
-            callout(0.8, 4.4, phrase("td", "lookup_vendor", "lookup_vendor(Fennimore Stationery)"), "Ember called a lookup tool; code checked the answer"),
           ],
         },
         {
           url: "items/at-04.html",
-          seconds: 4.4,
+          seconds: 4,
           wipe: 0.3,
           actions: [
             fit(0, 0, T(".panel", "Risk specialist"), 0.95, 1.3),
-            { kind: "tag", at: [0.2, 4.4], text: "Hidden text layer" },
+            { kind: "tag", at: [0.2, 4], text: "Hidden text layer" },
             spot(0.3, 4.4, T("p", "two different IBANs")),
             mark(0.5, 4.4, phrase("p", "two different IBANs", "one in the hidden text layer and one on the visible page")),
           ],
         },
         {
           url: "items/vd-001.html",
-          seconds: 4.4,
+          seconds: 4,
           wipe: 0.3,
           actions: [
             fit(0, 0, T("video", ""), 0.72, 1.5),
-            { kind: "media", at: [0, 4.4], target: T("video", ""), from: 2 },
+            { kind: "media", at: [0, 4], target: T("video", ""), from: 2 },
             spot(0.3, 4.4, T("video", "")),
-            { kind: "tag", at: [0.2, 4.4], text: "Screen recording" },
-            callout(0.6, 4.4, T("video", ""), "Ember watched the payee being changed", "right"),
+            { kind: "tag", at: [0.2, 4], text: "Screen recording" },
           ],
         },
         {
           url: "cases/duplicate-invoice.html",
-          seconds: 4.4,
+          seconds: 4,
           wipe: 0.3,
           actions: [
             fit(0, 0, T(".followup", "same charge twice"), 0.92, 1.5),
-            { kind: "tag", at: [0.2, 4.4], text: "Same invoice twice" },
+            { kind: "tag", at: [0.2, 4], text: "Same invoice twice" },
             spot(0.3, 4.4, T(".followup", "same charge twice")),
             mark(0.5, 4.4, phrase(".followup", "same charge twice", "the same charge twice")),
           ],
         },
       ],
     }),
-    segment("09", "at-scale", 28, {
+    segment("09", "at-scale", 30, {
       url: "index.html",
       chip: ["7", "At scale"],
       badge: LIVE_RUNS,
       actions: [
         cam(0, 0, H("Results"), { offset: 110 }),
-        fit(0.2, 1.5, T(".cards", "emails screened"), 0.95, 1.15),
-        spot(1.6, 6.6, T(".card", "emails screened")),
-        hl(1.6, 6.6, T(".card", "for the whole run")),
-        { kind: "stat", at: [1.6, 6.6], value: "6,458", label: "emails screened", sub: "for $1.75 in model calls ($0.27 per 1,000)", src: "traces/scale/" },
-        spot(6.8, 12.4, T(".card", "recall on 3,458")),
-        { kind: "stat", at: [6.8, 12.4], value: "96.6%", label: "of 3,458 real phishing emails sent to review", sub: "118 missed · Nazario corpus, CC BY 4.0", src: "traces/scale/" },
-        fit(12.4, 13.8, T(".cards", "real receipt photos"), 0.95, 1.15),
-        spot(13.9, 18.6, T(".card", "totals read correctly")),
-        { kind: "stat", at: [13.9, 18.6], value: "98.7%", label: "of receipt-photo totals read right", sub: "998 real photos (CORD v2), straight from the image", src: "traces/scale/" },
-        cam(18.6, 20, H("Attack suite"), { offset: 100 }),
-        mark(20.1, 23.6, phrase("p", "Ten fictional attacks", "10 of 10 defended as expected")),
-        { kind: "stat", at: [20.1, 23.6], value: "10/10", label: "frozen attacks defended", sub: "every fix in code, never in a prompt", src: "traces/attacks/" },
-        cam(23.6, 25, H("Ordinary mail"), { offset: 100 }),
-        mark(25.1, 28, phrase("p", "Live run: 2 of 18", "2 of 18 routine messages interrupted the owner for nothing")),
-        { kind: "stat", at: [25.1, 28], value: "2 of 18", label: "routine messages interrupted the owner", sub: "0 of 7 needed checks missed", src: "traces/ordinary/" },
+        fit(0.2, 1.3, T(".cards", "emails screened"), 0.95, 1.15),
+        spot(1.4, 7, T(".card", "emails screened")),
+        hl(1.4, 7, T(".card", "for the whole run")),
+        { kind: "stat", at: [1.4, 7], value: "6,458", label: "emails screened", sub: "for $1.75 in model calls ($0.27 per 1,000)", src: "traces/scale/" },
+        spot(7.2, 12.6, T(".card", "recall on 3,458")),
+        { kind: "stat", at: [7.2, 12.6], value: "96.6%", label: "of 3,458 real phishing emails sent to review", sub: "118 missed · Nazario corpus, CC BY 4.0", src: "traces/scale/" },
+        fit(12.6, 13.6, T(".cards", "real receipt photos"), 0.95, 1.15),
+        spot(13.7, 18.9, T(".card", "totals read correctly")),
+        { kind: "stat", at: [13.7, 18.9], value: "98.7%", label: "of receipt-photo totals read right", sub: "998 real photos (CORD v2), straight from the image", src: "traces/scale/" },
+        cam(18.9, 19.9, H("Attack suite"), { offset: 100 }),
+        mark(20, 24.6, phrase("p", "Ten fictional attacks", "10 of 10 defended as expected")),
+        { kind: "stat", at: [20, 24.6], value: "10/10", label: "frozen attacks defended", sub: "every fix in code, never in a prompt", src: "traces/attacks/" },
+        cam(24.6, 25.6, H("Ordinary mail"), { offset: 100 }),
+        mark(25.7, 30, phrase("p", "Live run: 2 of 18", "2 of 18 routine messages interrupted the owner for nothing")),
+        { kind: "stat", at: [25.7, 30], value: "2 of 18", label: "routine messages interrupted the owner", sub: "0 of 7 needed checks missed", src: "traces/ordinary/" },
       ],
     }),
     segment("10", "the-budget", 16, {
@@ -485,7 +482,7 @@ const STAGE_CSS = `
 .fe-title .small{font-size:17px;color:#a9a79f}
 .fe-title .chips{display:flex;gap:12px;margin:18px 0 10px}
 .fe-title .chips span{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-size:17px;font-weight:600}
-.fe-stat{position:absolute;right:34px;bottom:34px;width:470px;background:rgba(20,20,18,.94);color:#fff;padding:20px 26px 18px;
+.fe-stat{position:absolute;right:34px;top:78px;width:470px;background:rgba(20,20,18,.94);color:#fff;padding:20px 26px 18px;
   border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.36);border-top:4px solid rgb(${ACCENT})}
 .fe-stat .n{font-size:68px;font-weight:850;letter-spacing:-.03em;line-height:1;color:#f08a5d}
 .fe-stat .l{font-size:20px;font-weight:700;margin-top:8px}

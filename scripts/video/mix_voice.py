@@ -1,6 +1,6 @@
 """Lay the AI narration over the 3-minute footage, each line at its segment's exact start.
 
-    uv run python scripts/video/mix_voice.py FOOTAGE.mp4 TIMELINE.json VOICE_DIR OUT.mp4
+    uv run python scripts/video/mix_voice.py FOOTAGE.mp4 TIMELINE.json VOICE_DIR OUT.mp4 [--burn]
 
 FOOTAGE and TIMELINE come from scripts/video/render_clips.js. VOICE_DIR holds one audio file
 per narration line, named by segment as in docs/SUBMISSION.md: 01.mp3 ... 11.mp3, with
@@ -9,6 +9,10 @@ mp3/wav/m4a. A line that would run past its window is refused, so the cut can't 
 output is exactly as long as the footage (3:00.000), with the footage's own audio (the
 voicemail excerpt) kept underneath.
 
+Captions: OUT.srt is written beside the video, from scripts/video/narration.json (the line
+for each voice file's name), timed to where that file actually plays. --burn also draws them
+into the picture at the bottom, for people who watch with the sound off.
+
 Uses ffmpeg/ffprobe only. Never calls a model.
 """
 
@@ -16,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +30,65 @@ from pathlib import Path
 # 04a ends before the voicemail plays (3-9 s into segment 4); 04b starts after it.
 WINDOWS = {"04a": (0.0, 3.0), "04b": (9.0, None)}
 EXTENSIONS = (".mp3", ".wav", ".m4a")
+NARRATION = Path(__file__).with_name("narration.json")
+CAPTION_CHARS = 42  # per caption line; two lines at most
+# White on a soft dark box, bottom centre, sized for 1080p (libass scales from a 288-line canvas).
+CAPTION_STYLE = (
+    "FontName=DejaVu Sans,FontSize=11,PrimaryColour=&H00FFFFFF,BackColour=&H33141412,"
+    "OutlineColour=&H33141412,BorderStyle=3,Outline=5,Shadow=0,MarginV=14,Alignment=2"
+)
+X264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-g", "30", "-pix_fmt", "yuv420p"]
+
+
+def _two_rows(words: list[str], width: int) -> str:
+    """One caption: a single row if it fits, else two rows split near the middle."""
+    text = " ".join(words)
+    if len(text) <= width or len(words) < 2:
+        return text
+    cut = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(text) / 2))
+    return " ".join(words[:cut]) + "\n" + " ".join(words[cut:])
+
+
+def chunks(text: str, width: int = CAPTION_CHARS) -> list[str]:
+    """A line of narration as captions of at most two rows of about ``width`` characters,
+    broken at sentence ends and balanced, so no caption is a lone word."""
+    out: list[str] = []
+    for sentence in re.split(r"(?<=[.?!])\s+", text.strip()):
+        words = sentence.split()
+        parts = max(1, math.ceil(len(sentence) / (2 * width)))
+        left = len(sentence)  # characters still to place
+        group: list[str] = []
+        done = 0
+        for word in words:
+            group.append(word)
+            done += len(word) + 1
+            if parts > 1 and done >= left / parts:  # this caption has its share: start the next
+                out.append(_two_rows(group, width))
+                group, parts, left, done = [], parts - 1, left - done, 0
+        if group:
+            out.append(_two_rows(group, width))
+    return out
+
+
+def srt_time(t: float) -> str:
+    ms = round(t * 1000)
+    return f"{ms // 3_600_000:02d}:{ms // 60_000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def captions(placed: list[tuple[str, float, float]]) -> str:
+    """SRT for (text, start, length) lines: each line's captions share its time by length."""
+    cues: list[tuple[float, float, str]] = []
+    for text, start, length in placed:
+        parts = chunks(text)
+        total = sum(len(c) for c in parts) or 1
+        t = start
+        for c in parts:
+            span = length * len(c) / total
+            cues.append((t, t + span, c))
+            t += span
+    return "".join(
+        f"{i}\n{srt_time(a)} --> {srt_time(b)}\n{c}\n\n" for i, (a, b, c) in enumerate(cues, 1)
+    )
 
 
 def duration(path: Path) -> float:
@@ -59,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("timeline", type=Path)
     parser.add_argument("voice_dir", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--burn", action="store_true", help="draw the captions into the video")
     args = parser.parse_args(argv)
     timeline = json.loads(args.timeline.read_text())
     total = float(timeline["total"])
@@ -79,16 +145,28 @@ def main(argv: list[str] | None = None) -> int:
         chains.append(f"[{i}:a]aresample=48000,adelay={ms}|{ms}[v{i}]")
         labels.append(f"[v{i}]")
     mix = f"[0:a]{''.join(labels)}amix=inputs={len(lines) + 1}:normalize=0:duration=first[a]"
+    narration = json.loads(NARRATION.read_text())["lines"]
+    missing = [f.stem for f, *_ in lines if f.stem not in narration]
+    if missing:
+        print(f"error: no narration text for {', '.join(missing)}", file=sys.stderr)
+        return 1
+    srt = args.out.with_suffix(".srt")
+    srt.write_text(captions([(narration[f.stem], start, d) for f, start, d, _ in lines]))
+    video = (
+        ["-vf", f"subtitles={srt}:force_style='{CAPTION_STYLE}'", *X264]
+        if args.burn
+        else ["-c:v", "copy"]
+    )
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join([*chains, mix]),
-         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-         "-t", str(total), str(args.out)],
+         "-map", "0:v", "-map", "[a]", *video, "-c:a", "aac", "-b:a", "192k",
+         "-movflags", "+faststart", "-t", str(total), str(args.out)],
         check=True,
     )  # fmt: skip
     got = duration(args.out)
     for f, start, d, _ in lines:
         print(f"{f.name}: {start:6.2f}-{start + d:6.2f} s")
-    print(f"{args.out}: {got:.3f} s (target {total:.3f} s)")
+    print(f"{args.out}: {got:.3f} s (target {total:.3f} s); captions: {srt.name}")
     return 0 if abs(got - total) < 0.05 else 1
 
 

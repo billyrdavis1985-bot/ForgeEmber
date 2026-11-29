@@ -1,0 +1,18 @@
+{
+  "note": "The narration, one line per voice file (the file's name is the key). docs/SUBMISSION.md quotes the same lines; scripts/video/mix_voice.py captions from here. 07 is the live-console line; 07-fallback goes with the rendered clip.",
+  "lines": {
+    "01": "An invoice is waiting to be paid. Then a voicemail: we've changed banks. Would you pay it?",
+    "02": "This is ForgeEmber. It screens everything a small business receives, on Meta's Muse Ember. Ember proposes. Code decides. A person acts.",
+    "03": "First, the invoice. Ember reads the PDF. Code checks its quotes, its totals, and the bank account against the one on file. It all matches: approve when it's due.",
+    "04a": "Then the voicemail.",
+    "04b": "Ember writes down what it heard: a claim, never proof. Code links it to the waiting invoice by number, and the payment jumps to high. The next step comes from the bakery's own records: call the number on file, not the caller's. A check is drafted, never sent.",
+    "05": "Under the hood, that was a live run on Muse Ember: five calls, from triage to a skeptic. Each one is in the trace with its tokens, its cost and Meta's response id. The whole voicemail cost a fifth of a cent.",
+    "06": "A voicemail about a different invoice stays separate. Screening the first invoice again never removes the caution.",
+    "07": "To pay, the owner must say how they checked. With no note, the approval is refused. Write the check, approve the real invoice, reject the bank change.",
+    "07-fallback": "And a person acts. Approving this payment needs a written record of how it was checked; without one, the console refuses. The right move: hold it, and call the number on file.",
+    "08": "The same engine catches a lookalike domain, a fake vendor exposed by a lookup tool, hidden text in a PDF, a payee change in a screen recording, and the same invoice sent twice.",
+    "09": "It's cheap enough to run on everything: six thousand four hundred fifty-eight emails for a dollar seventy-five. Ninety-six point six percent of real phishing went to review; a hundred and eighteen were missed. Receipt photos: ninety-eight point seven percent of totals right. Ten of ten frozen attacks defended. And on tricky ordinary mail, two of eighteen routine messages interrupted the owner.",
+    "10": "Going over ten dollars would disqualify us, so a nine-dollar cap lives in our code. Every call is reserved, traced and reconciled with Meta's own usage page. Total: just over four dollars.",
+    "11": "Every decision replays at this link."
+  }
+}
