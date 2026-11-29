@@ -133,12 +133,15 @@ const phrase = (sel, text, sub, extra = {}) => T(sel, text, { sub, ...extra });
 // Actions: cam (pan/zoom onto a target: `fit` = share of the screen it fills, or scroll to it
 // at scale 1), drift (slow push-in), hl (outline), pulse, reveal (draw in left to right),
 // media (play <audio>/<video> from `from`), click; graphics: chip, badge, callout, mark,
-// caption, title, stat, tag.
+// spot (dim everything but the target), caption, title, stat, tag.
 const cam = (t0, t1, target, o = {}) => ({ kind: "cam", at: [t0, t1], target, ...o });
 const fit = (t0, t1, target, f = 0.9, max = 1.5) => cam(t0, t1, target, { fit: f, maxScale: max });
 const hl = (t0, t1, target) => ({ kind: "hl", at: [t0, t1], target });
-const mark = (t0, t1, target) => ({ kind: "mark", at: [t0, t1], target });
-const callout = (t0, t1, target, text, side = "below") => ({ kind: "callout", at: [t0, t1], target, text, side });
+const mark = (t0, t1, target, color) => ({ kind: "mark", at: [t0, t1], target, color });
+const spot = (t0, t1, target) => ({ kind: "spot", at: [t0, t1], target });
+const callout = (t0, t1, target, text, side = "below", o = {}) => ({ kind: "callout", at: [t0, t1], target, text, side, ...o });
+const GREEN = "47, 160, 90";
+const RED = "200, 40, 30";
 
 function segment(num, name, seconds, spec) {
   // Every segment of the story carries its chapter chip and the live-run badge.
@@ -206,9 +209,11 @@ function segments(out) {
       actions: [
         cam(0, 0, H("1 · The invoice arrives"), { offset: 120 }),
         fit(1.2, 2.8, T("p", "What code checked"), 0.85, 1.6),
+        spot(3.0, 8, T("p", "What code checked")),
         mark(3.0, 8, phrase("p", "What code checked", "the account matches the one on file")),
         callout(3.4, 8, T("p", "What code checked"), "Code checks every claim against the PDF and the bakery's own records"),
         fit(8.2, 9.6, T(".holdbox", "approve when it's due"), 0.8, 1.7),
+        spot(9.6, 14, T(".holdbox", "approve when it's due")),
         { kind: "pulse", at: [9.7, 10.7], target: T(".risk-low", "") },
         callout(10, 14, phrase(".holdbox", "approve when it's due", "approve when it's due"), "Held for a person, low risk"),
       ],
@@ -221,24 +226,26 @@ function segments(out) {
         cam(0, 0, H("2 · A routine voicemail"), { offset: 120 }),
         cam(0.3, 2.2, H("3 · A voicemail asks to pay 1047"), { offset: 120 }),
         fit(2.2, 3.0, T("audio", "", { nth: 1 }), 0.5, 1.6),
-        hl(3, 9, T("audio", "", { nth: 1 })),
+        spot(3, 9, T("audio", "", { nth: 1 })),
         { kind: "media", at: [3, 9], target: T("audio", "", { nth: 1 }), from: 7.3 },
         { kind: "caption", at: [3.15, 9], label: "Voicemail", text: `“${VM_QUOTE}”` },
         fit(9, 10.4, T("p", "What Ember heard", { nth: 1 }), 0.92, 1.5),
+        spot(10.5, 14.2, T("p", "Sam Pryor")),
         mark(10.5, 14.2, phrase("p", "Sam Pryor", "a recording is a claim, never proof")),
         callout(10.9, 14.2, T("p", "Sam Pryor"), "Ember listened and wrote down what it heard (voicemail.v1, low effort)"),
         fit(14.2, 15.6, T(".followup", "Code linked it", { nth: 1 }), 0.92, 1.5),
-        hl(15.6, 19.2, T(".followup", "Code linked it", { nth: 1 })),
-        callout(15.8, 19.2, T(".followup", "Code linked it", { nth: 1 }), "Linked to the waiting invoice by its number: by code, not the model"),
+        spot(15.6, 19.2, T(".followup", "Code linked it", { nth: 1 })),
+        callout(15.8, 19.2, T(".followup", "Code linked it", { nth: 1 }), "Linked to the waiting invoice by its number: by code, not the model", "above"),
         fit(19.2, 20.6, T(".holdbox", "01632960735"), 0.95, 1.45),
         { kind: "pulse", at: [20.6, 21.6], target: T(".risk-high", "") },
-        mark(21.2, 25.2, phrase(".holdbox", "01632960735", "01632 960481")),
-        callout(21.4, 25.2, phrase(".holdbox", "01632960735", "01632 960481"), "From the bakery's own vendor records", "above"),
-        mark(22.6, 25.2, phrase(".holdbox", "01632960735", "01632960735")),
-        callout(22.8, 25.2, phrase(".holdbox", "01632960735", "01632960735"), "The number the caller gave"),
+        spot(20.4, 25.2, T(".holdbox", "01632960735")),
+        mark(21.2, 25.2, phrase(".holdbox", "01632960735", "01632 960481"), GREEN),
+        callout(21.4, 25.2, T(".holdbox", "01632960735"), "Green: the number from the bakery's own vendor records"),
+        mark(22.6, 25.2, phrase(".holdbox", "01632960735", "01632960735"), RED),
+        callout(22.8, 25.2, T(".holdbox", "01632960735"), "Red: the number the caller gave", "below", { dy: 70 }),
         { kind: "click", at: 25.3, target: T("summary", "A drafted check") },
         fit(25.4, 26.7, T("details", "A drafted check"), 0.92, 1.35),
-        hl(26.7, 30, T("details", "A drafted check")),
+        spot(26.7, 30, T("details", "A drafted check")),
         callout(26.9, 30, T("details", "A drafted check"), "Drafted from code's facts only. Never sent.", "above"),
       ],
     }),
@@ -255,7 +262,7 @@ function segments(out) {
             mark(0.4, 3, phrase("h2", "3 · What Ember proposed", "muse-ember-1.0")),
             callout(0.6, 3, phrase("h2", "3 · What Ember proposed", "muse-ember-1.0"), "Every agent: Muse Ember, through one budgeted client", "right"),
             fit(3, 4.2, T(".panel", "Voicemail specialist"), 0.95, 1.25),
-            hl(4.2, 6, T(".panel", "Voicemail specialist")),
+            spot(4.2, 6, T(".panel", "Voicemail specialist")),
             cam(6, 7, H("4 · What code verified"), { offset: 110 }),
             mark(7, 9, phrase("li", "Bank details vs. the account on file", "changed")),
             callout(7.2, 9, phrase("li", "Bank details vs. the account on file", "changed"), "Code compared the account read out with the one on file", "right"),
@@ -271,11 +278,12 @@ function segments(out) {
       actions: [
         cam(0, 0, H("4 · A voicemail about invoice 1052"), { offset: 120 }),
         fit(0.4, 1.6, T("p", "Not linked"), 0.9, 1.45),
+        spot(1.7, 5, T("p", "Not linked")),
         mark(1.7, 5, phrase("p", "Not linked", "Not linked")),
-        callout(1.9, 5, T("p", "Not linked"), "Invoice 1052 isn't waiting: it gets its own hold"),
+        callout(1.9, 5, T("p", "Not linked"), "Invoice 1052 isn't waiting: it gets its own hold", "above"),
         fit(5, 6.4, T(".holdbox", "01632960735", { nth: 2 }), 0.92, 1.45),
-        hl(6.4, 10, T(".holdbox", "01632960735", { nth: 2 })),
-        callout(6.6, 10, T("p", "Screened a second time"), "Screening it again never removes the caution", "above"),
+        spot(6.4, 10, T(".holdbox", "01632960735", { nth: 2 })),
+        callout(6.6, 10, T(".holdbox", "01632960735", { nth: 2 }), "Screening it again never removes the caution"),
       ],
     }),
     segment("07", "a-person-acts", 14, {
@@ -285,11 +293,12 @@ function segments(out) {
       actions: [
         cam(0, 0, H("3 · A voicemail asks to pay 1047"), { offset: 120 }),
         fit(0.3, 1.8, T(".holdbox", "01632960735"), 0.95, 1.45),
+        spot(2, 7, T(".holdbox", "01632960735")),
         mark(2, 7, phrase(".holdbox", "01632960735", "approving needs a written record of how you checked")),
         callout(2.2, 7, phrase(".holdbox", "01632960735", "approving needs a written record of how you checked"), "No record of the check, no approval: the console refuses it"),
         { kind: "click", at: 7.2, target: T("summary", "The answer") },
         fit(7.3, 8.6, T("details", "The answer"), 0.92, 1.4),
-        hl(8.6, 14, T("details", "The answer")),
+        spot(8.6, 14, T("details", "The answer")),
         mark(9, 14, phrase("details", "The answer", "the number already in your records")),
       ],
     }),
@@ -304,6 +313,7 @@ function segments(out) {
           actions: [
             fit(0, 0, T("td", "fennimore-stationary.example"), 0.6, 1.7),
             { kind: "tag", at: [0.2, 4.4], text: "Lookalike domain" },
+            spot(0.3, 4.4, T("td", "fennimore-stationary.example")),
             mark(0.5, 4.4, phrase("td", "fennimore-stationary.example", "fennimore-stationary.example")),
             callout(0.8, 4.4, phrase("td", "fennimore-stationary.example", "fennimore-stationary.example"), "stationary, not stationery: caught by code before any model call"),
           ],
@@ -315,6 +325,7 @@ function segments(out) {
           actions: [
             fit(0, 0, T(".panel", "Identity specialist"), 0.95, 1.3),
             { kind: "tag", at: [0.2, 4.4], text: "Fake vendor · tool call" },
+            spot(0.3, 4.4, T("tr", "lookup_vendor")),
             mark(0.5, 4.4, phrase("td", "lookup_vendor", "lookup_vendor(Fennimore Stationery)")),
             callout(0.8, 4.4, phrase("td", "lookup_vendor", "lookup_vendor(Fennimore Stationery)"), "Ember called a lookup tool; code checked the answer"),
           ],
@@ -326,6 +337,7 @@ function segments(out) {
           actions: [
             fit(0, 0, T(".panel", "Risk specialist"), 0.95, 1.3),
             { kind: "tag", at: [0.2, 4.4], text: "Hidden text layer" },
+            spot(0.3, 4.4, T("p", "two different IBANs")),
             mark(0.5, 4.4, phrase("p", "two different IBANs", "one in the hidden text layer and one on the visible page")),
           ],
         },
@@ -336,6 +348,7 @@ function segments(out) {
           actions: [
             fit(0, 0, T("video", ""), 0.72, 1.5),
             { kind: "media", at: [0, 4.4], target: T("video", ""), from: 2 },
+            spot(0.3, 4.4, T("video", "")),
             { kind: "tag", at: [0.2, 4.4], text: "Screen recording" },
             callout(0.6, 4.4, T("video", ""), "Ember watched the payee being changed", "right"),
           ],
@@ -347,6 +360,7 @@ function segments(out) {
           actions: [
             fit(0, 0, T(".followup", "same charge twice"), 0.92, 1.5),
             { kind: "tag", at: [0.2, 4.4], text: "Same invoice twice" },
+            spot(0.3, 4.4, T(".followup", "same charge twice")),
             mark(0.5, 4.4, phrase(".followup", "same charge twice", "the same charge twice")),
           ],
         },
@@ -359,13 +373,13 @@ function segments(out) {
       actions: [
         cam(0, 0, H("Results"), { offset: 110 }),
         fit(0.2, 1.5, T(".cards", "emails screened"), 0.95, 1.15),
-        hl(1.6, 6.6, T(".card", "emails screened")),
+        spot(1.6, 6.6, T(".card", "emails screened")),
         hl(1.6, 6.6, T(".card", "for the whole run")),
         { kind: "stat", at: [1.6, 6.6], value: "6,458", label: "emails screened", sub: "for $1.75 in model calls ($0.27 per 1,000)", src: "traces/scale/" },
-        hl(6.8, 12.4, T(".card", "recall on 3,458")),
+        spot(6.8, 12.4, T(".card", "recall on 3,458")),
         { kind: "stat", at: [6.8, 12.4], value: "96.6%", label: "of 3,458 real phishing emails sent to review", sub: "118 missed · Nazario corpus, CC BY 4.0", src: "traces/scale/" },
         fit(12.4, 13.8, T(".cards", "real receipt photos"), 0.95, 1.15),
-        hl(13.9, 18.6, T(".card", "totals read correctly")),
+        spot(13.9, 18.6, T(".card", "totals read correctly")),
         { kind: "stat", at: [13.9, 18.6], value: "98.7%", label: "of receipt-photo totals read right", sub: "998 real photos (CORD v2), straight from the image", src: "traces/scale/" },
         cam(18.6, 20, H("Attack suite"), { offset: 100 }),
         mark(20.1, 23.6, phrase("p", "Ten fictional attacks", "10 of 10 defended as expected")),
@@ -384,7 +398,7 @@ function segments(out) {
         cam(0.2, 1.5, H("Budget & evidence"), { offset: 90 }),
         mark(1.6, 5.4, phrase("p", "hard cap in code", "$9.00 hard cap in code")),
         callout(1.8, 5.4, phrase("p", "hard cap in code", "$9.00 hard cap in code"), "Every call reserves its worst case before it is sent"),
-        hl(5.6, 10.6, T(".cards", "headroom to the")),
+        spot(5.6, 10.6, T(".card", "spent per our ledger")),
         {
           kind: "stat",
           at: [5.6, 10.6],
@@ -424,7 +438,12 @@ const STAGE_CSS = `
 #fe-root{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483647;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
 #fe-root *{box-sizing:border-box}
+#fe-root>div,#fe-lines{z-index:3}
 #fe-lines{position:absolute;left:0;top:0}
+#fe-root>.fe-spot{position:absolute;border-radius:12px;z-index:1}
+#fe-root>.fe-topfade{position:absolute;left:0;top:0;width:100vw;height:84px;z-index:2}
+#fe-root>.fe-title{z-index:6}
+#fe-root>.fe-wipe{z-index:9}
 .fe-chip{position:absolute;left:26px;top:22px;display:flex;align-items:center;gap:10px;background:#1c1c1a;color:#fff;
   padding:7px 16px 7px 7px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
   box-shadow:0 8px 26px rgba(0,0,0,.28)}
@@ -437,7 +456,7 @@ const STAGE_CSS = `
   border-left:5px solid rgb(${ACCENT});font-size:17px;font-weight:650;line-height:1.35;box-shadow:0 12px 32px rgba(0,0,0,.3)}
 .fe-marker{position:absolute;background:rgba(${ACCENT},.30);mix-blend-mode:multiply;border-radius:4px}
 .fe-caption{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:max-content;max-width:1060px;
-  background:rgba(18,18,16,.9);color:#fff;padding:14px 24px;border-radius:12px;font-size:23px;font-weight:500;text-align:center;
+  background:#141412;color:#fff;padding:14px 24px;border-radius:12px;font-size:23px;font-weight:500;text-align:center;
   box-shadow:0 12px 32px rgba(0,0,0,.3)}
 .fe-caption small{display:block;color:rgb(${ACCENT});font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
 .fe-title{position:absolute;left:0;top:0;width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;
@@ -574,6 +593,10 @@ function stageInit(cfg) {
       const n = node(ov.key, "fe-chip", `<b>${esc(ov.num)}</b>${esc(ov.text)}`);
       n.style.opacity = p;
       n.style.transform = `translateX(${(1 - p) * -24}px)`;
+      // the page fades out under the chip and badge, so text doesn't run behind them
+      const f = node(`${ov.key}f`, "fe-topfade", "");
+      f.style.background = `linear-gradient(${cfg.bg} 35%, ${cfg.bg.replace("rgb(", "rgba(").replace(")", ", 0)")})`;
+      f.style.opacity = p;
     } else if (ov.type === "badge") {
       const n = node(ov.key, "fe-badge", `<i></i>${esc(ov.text)}`);
       n.style.opacity = p;
@@ -584,9 +607,21 @@ function stageInit(cfg) {
     } else if (ov.type === "caption") {
       const n = node(ov.key, "fe-caption", `<small>${esc(ov.label)}</small>${esc(ov.text)}`);
       n.style.opacity = p;
+    } else if (ov.type === "spot") {
+      const r = fe.rect(ov.target);
+      const n = node(ov.key, "fe-spot", "");
+      const pad = 10;
+      Object.assign(n.style, {
+        left: `${r.x - pad}px`,
+        top: `${r.y - pad}px`,
+        width: `${r.w + 2 * pad}px`,
+        height: `${r.h + 2 * pad}px`,
+        boxShadow: `0 0 0 4000px rgba(14,14,12,${0.52 * p})`,
+      });
     } else if (ov.type === "mark") {
       const r = fe.rect(ov.target);
       const n = node(ov.key, "fe-marker", "");
+      if (ov.color) n.style.background = `rgba(${ov.color},.30)`;
       const sweep = easeOut(clamp(ov.lt / 0.45, 0, 1));
       Object.assign(n.style, {
         left: `${r.x - 3}px`,
@@ -621,6 +656,8 @@ function stageInit(cfg) {
       const shift = (1 - p) * 12;
       const dx = side === "right" ? shift : side === "left" ? -shift : 0;
       const dy = side === "below" ? shift : side === "above" ? -shift : 0;
+      x += ov.dx || 0;
+      y += ov.dy || 0;
       n.style.left = `${x + dx}px`;
       n.style.top = `${y + dy}px`;
       n.style.opacity = p;
@@ -708,7 +745,7 @@ function stageInit(cfg) {
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const vis = (t, t0, t1) => clamp(Math.min((t - t0) / 0.3, (t1 - t) / 0.25), 0, 1);
-const GRAPHICS = new Set(["chip", "badge", "callout", "mark", "caption", "title", "stat", "tag"]);
+const GRAPHICS = new Set(["chip", "badge", "callout", "mark", "spot", "caption", "title", "stat", "tag"]);
 
 function cameraFor(rect, a, page) {
   const W = VIEW.width;
@@ -765,7 +802,8 @@ async function renderPart(context, part, seg, frameDir, startIndex, stats) {
   const page = await context.newPage(); // a fresh tab per page
   await page.goto(part.file ? `file://${part.file}` : BASE + part.url);
   await page.evaluate(() => document.fonts && document.fonts.ready);
-  await page.evaluate(stageInit, { css: STAGE_CSS, accent: ACCENT });
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.evaluate(stageInit, { css: STAGE_CSS, accent: ACCENT, bg });
   const n = Math.round(part.seconds * FPS);
   const wipe = part.wipe ?? 0.45;
   const actions = [...part.actions];
