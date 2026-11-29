@@ -582,3 +582,18 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Timeline:** 11 segments, still exactly 180 s. The narration in `docs/SUBMISSION.md` was rewritten to match (about 330 words).
 - **Found:** the slow push-in compounded frame by frame, so it zoomed out of the picture within seconds. The push-in is now applied to the camera position instead.
 - **Spend:** none.
+
+---
+
+## 2026-11-29: segment 7 goes live
+
+**Who:** Billy decided, after Muse Pip's review, which said a rendered video risks reading as "a trailer, not a demo". Claude added the swap step. No live calls yet.
+
+- **Decision:** segment 7 (1:34–1:48), "A person acts", will be a live screen capture of the approval console. Approving with no note is refused, approving with the note goes through, and the bank change is rejected. The console's refusal is the one part of the product the replay site can't show. The rendered clip stays as the fallback. Everything else stays rendered.
+- **Swap step:** `render_clips.js --cut --replace 07=console.mp4@START` takes exactly 14 s of the recording from START.
+  - It scales the clip to 1920×1080 at 30 fps and drops its sound, so the narration owns the slot.
+  - It lays over the segment's chapter chip, a "Live screen capture · ForgeEmber approval console" badge and the same wipes, drawn by the same graphics code on a transparent page.
+  - If less than 14 s remain, it refuses and says how much earlier to start or how much more to record.
+  - Tested with stand-in recordings (720p at 25 fps with an audio track, and one too short): the segment came out at exactly 14.000 s, the cut at exactly 180.000 s, and no audio leaked.
+- **Docs:** `docs/SUBMISSION.md` has the prep (fresh queue, inv-007 then vm-005 off camera, about half a cent), the recording steps sized to the 14 s slot, and the live narration line for 07.
+- **Spend:** none.
