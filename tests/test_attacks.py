@@ -236,4 +236,13 @@ def test_a_suspect_message_about_an_open_invoice_is_never_called_routine(tmp_pat
         "An email about invoice FS-2026-1182 was itself rated HIGH (sender domain imitates"
     )
     assert "Nothing new to verify" not in followup.note and followup.risk == "high"
+    # ...and the waiting payment stops saying "approve when it's due": it says what to check,
+    # and approving it needs a record of the check (it used to approve with no note).
+    hold = holds.get(followup.hold_id)
+    assert hold.risk == "high" and hold.needs_verification
+    assert hold.next_step.startswith("An email about invoice FS-2026-1182 was itself rated HIGH")
+    assert "don't act on anything it asks" in hold.next_step and "01632 960150" in hold.next_step
+    with pytest.raises(ValueError, match="record how you verified"):
+        holds.decide(hold.hold_id, approve=True, decided_by="Billy")
+    holds.decide(hold.hold_id, approve=True, decided_by="Billy", verification="Called on file")
     holds.close()

@@ -171,6 +171,16 @@ def _screen_and_act(
         handoff["linked_next_step"] = asdict(step)
         draft_step, draft_holds = step, [linked.hold_id, *own.values()]
     else:
+        if followup is not None and result.decision.risk.value != "low":
+            # A risky message about a waiting invoice that claims no change: the invoice is
+            # still the one on file, but its hold is no longer "approve when it's due". It
+            # says what to check, and approving it needs a record of the check.
+            linked = holds.get(followup.hold_id)
+            step = followup_step(result, followup, linked, screener.baselines)
+            holds.set_next_step(
+                linked.hold_id, _with_earlier_check(linked, step.text), needs_verification=True
+            )
+            handoff["linked_next_step"] = asdict(step)
         for kind, step in steps.items():
             if step.draft_vendor_id and kind in own:
                 draft_step = step

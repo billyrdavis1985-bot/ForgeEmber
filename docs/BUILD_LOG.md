@@ -597,3 +597,16 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
   - Tested with stand-in recordings (720p at 25 fps with an audio track, and one too short): the segment came out at exactly 14.000 s, the cut at exactly 180.000 s, and no audio leaked.
 - **Docs:** `docs/SUBMISSION.md` has the prep (fresh queue, inv-007 then vm-005 off camera, about half a cent), the recording steps sized to the 14 s slot, and the live narration line for 07.
 - **Spend:** none.
+
+---
+
+## 2026-11-29: a risky message about a waiting invoice now makes that payment need a check
+
+**Who:** Claude, in the code review planned for the last days. Offline, no live calls.
+
+- **Found:** a message about a waiting invoice that claims no change, but is itself risky, raised the waiting payment to HIGH without changing anything else. The case: at-02, a lookalike domain chasing FS-2026-1182 "today", which happened live on Nov 26. The payment's next step still said "approve when it's due", and it could be approved with no record of a check. That contradicts the rule everywhere else, that anything above LOW is checked before it's approved. Paying that invoice to the account on file was never the danger, but a HIGH hold that says "approve when it's due" is wrong.
+- **Fixed:** the waiting payment now says "An email about invoice FS-2026-1182 was itself rated HIGH: don't act on anything it asks. Before paying, confirm the invoice with Fennimore Stationery Ltd on 01632 960150, the number in your records, and pay only the account on file." Approving it needs a record of the check.
+  - **Unchanged:** routine follow-ups (vm-006: "Nothing new to verify") and follow-ups that claim a change.
+  - **Committed live results:** none change; the scenario specs still pass.
+- **Test:** the at-02 test now also checks the payment's next step, and that approval is refused without a note and allowed with one. 563 tests pass.
+- **Spend:** none.
