@@ -3,6 +3,10 @@
 //   python3 -m http.server 8765 --bind 127.0.0.1 --directory site &   # the committed site/
 //   node scripts/video/render_clips.js OUT_DIR [segment ...]           # all segments, or some
 //   node scripts/video/render_clips.js OUT_DIR --cut                   # reassemble the full cut
+//   node scripts/video/render_clips.js OUT_DIR --cut --replace 07=console.mp4@3.5
+//       swap a segment for a live screen capture: exactly the segment's length from 3.5 s into
+//       the recording, scaled to 1920x1080 at 30 fps, with the segment's chip, a "Live screen
+//       capture" badge and the same wipes laid over it
 //
 // Every frame is a capture of a real page at an exact time, so each segment lasts exactly its
 // length at 30 fps and the full cut is exactly 3:00. The replay site is built from recorded live
@@ -63,6 +67,7 @@ const SNAPSHOT = readJson("traces/budget-snapshot.json");
 const dollars = (nusd, places = 2) => `$${(nusd / 1e9).toFixed(places)}`;
 const LIVE = `Recorded live run · muse-ember-1.0 · ${RUN.label}`;
 const LIVE_RUNS = "Recorded live runs · muse-ember-1.0";
+const LIVE_CAPTURE = "Live screen capture · ForgeEmber approval console";
 
 // ----------------------------------------------------------------------------- the trace page
 function tracePage(out) {
@@ -150,7 +155,14 @@ function segment(num, name, seconds, spec) {
   if (spec.badge) extra.push({ kind: "badge", at: [0.3, seconds], text: spec.badge });
   const parts = spec.parts || [{ url: spec.url, file: spec.file, seconds, actions: spec.actions, animated: spec.animated }];
   for (const p of parts) p.actions = [...extra, ...(p.actions || [])];
-  return { name: `${num}-${name}`, seconds, parts, wipeIn: spec.wipeIn !== false, wipeOut: spec.wipeOut !== false };
+  return {
+    name: `${num}-${name}`,
+    seconds,
+    parts,
+    chip: spec.chip,
+    wipeIn: spec.wipeIn !== false,
+    wipeOut: spec.wipeOut !== false,
+  };
 }
 
 const CASE = "cases/invoice-1047.html";
@@ -779,15 +791,16 @@ function mixCam(a, b, p) {
   return { x: cx - W / (2 * s), y: cy - Hh / (2 * s), s };
 }
 
-async function stableShot(page, file) {
+async function stableShot(page, file, transparent = false) {
   // A safeguard: a frame counts only once two captures in a row are identical, so a capture
   // taken mid-repaint can't be held on screen for seconds (held frames are copied).
   const paint = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await paint();
-  let prev = await page.screenshot({ type: "png" });
+  const shot = () => page.screenshot({ type: "png", omitBackground: transparent });
+  let prev = await shot();
   for (let i = 0; i < 8; i++) {
     await paint();
-    const cur = await page.screenshot({ type: "png" });
+    const cur = await shot();
     if (cur.equals(prev)) {
       fs.writeFileSync(file, cur);
       return true;
@@ -907,7 +920,7 @@ async function renderPart(context, part, seg, frameDir, startIndex, stats) {
       fs.copyFileSync(path.join(frameDir, `${String(index - 1).padStart(5, "0")}.png`), file);
     } else {
       await page.evaluate((st) => window.fe.frame(st), st);
-      if (!(await stableShot(page, file))) stats.unsettled++;
+      if (!(await stableShot(page, file, part.transparent))) stats.unsettled++;
       stats.captured++;
       last = key;
     }
@@ -930,10 +943,64 @@ function duration(file) {
   );
 }
 
+function parseArgs(argv) {
+  const out = path.resolve(argv[0] || "video-out");
+  const only = new Set();
+  const replace = new Map();
+  let cutOnly = false;
+  for (let i = 1; i < argv.length; i++) {
+    if (argv[i] === "--cut") cutOnly = true;
+    else if (argv[i] === "--replace") {
+      const spec = argv[++i] || "";
+      const m = spec.match(/^(\d{2})=(.+?)(?:@(\d+(?:\.\d+)?))?$/);
+      if (!m) throw new Error(`--replace takes NN=FILE or NN=FILE@START (seconds), not "${spec}"`);
+      replace.set(m[1], { file: path.resolve(m[2]), from: Number(m[3] || 0) });
+    } else only.add(argv[i]);
+  }
+  return { out, only, replace, cutOnly };
+}
+
+async function liveSegment(context, seg, live, out) {
+  // A live screen capture in place of a rendered segment: exactly seg.seconds from live.from,
+  // with the segment's chip, a live-capture badge and the wipes drawn by the same graphics
+  // code (on a transparent page) and laid over it.
+  if (!fs.existsSync(live.file)) throw new Error(`--replace: not found: ${live.file}`);
+  const length = duration(live.file);
+  const short = seg.seconds - (length - live.from);
+  if (short > 1e-3) {
+    const fix =
+      live.from >= short
+        ? `start at ${(live.from - short).toFixed(2)} s or earlier`
+        : `record at least ${(seg.seconds - length).toFixed(2)} s more (the recording is ${length.toFixed(2)} s)`;
+    throw new Error(`${path.basename(live.file)} has ${(length - live.from).toFixed(2)} s from ${live.from} s; ${seg.name} needs ${seg.seconds} s: ${fix}`);
+  }
+  const blank = path.join(out, ".overlay.html");
+  fs.writeFileSync(blank, '<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:transparent"></body></html>');
+  const actions = [{ kind: "badge", at: [0.3, seg.seconds], text: LIVE_CAPTURE }];
+  if (seg.chip) actions.push({ kind: "chip", at: [0.15, seg.seconds], num: seg.chip[0], text: seg.chip[1] });
+  const part = { file: blank, seconds: seg.seconds, actions, transparent: true, first: true, last: true };
+  const frameDir = fs.mkdtempSync(path.join(out, `.frames-${seg.name}-overlay-`));
+  await renderPart(context, part, seg, frameDir, 0, { captured: 0, unsettled: 0 });
+  const mp4 = path.join(out, `${seg.name}.live.mp4`);
+  execFileSync("ffmpeg", [
+    "-y", "-loglevel", "error",
+    "-ss", String(live.from), "-t", String(seg.seconds), "-i", live.file,
+    "-framerate", String(FPS), "-i", path.join(frameDir, "%05d.png"),
+    "-filter_complex",
+    `[0:v]fps=${FPS},scale=1920:1080:force_original_aspect_ratio=decrease,` +
+      `pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x141412,setsar=1,format=yuv420p[base];` +
+      `[1:v]format=rgba[ov];[base][ov]overlay=0:0:format=auto,format=yuv420p[v]`,
+    "-map", "[v]", "-an", ...X264, "-t", String(seg.seconds), mp4,
+  ]);
+  fs.rmSync(frameDir, { recursive: true, force: true });
+  fs.rmSync(blank);
+  const got = duration(mp4);
+  if (Math.abs(got - seg.seconds) > 0.02) throw new Error(`${mp4}: ${got.toFixed(3)} s, not ${seg.seconds} s`);
+  return { file: path.basename(mp4), measured: got, source: `live capture: ${path.basename(live.file)} from ${live.from} s` };
+}
+
 async function main() {
-  const out = path.resolve(process.argv[2] || "video-out");
-  const cutOnly = process.argv.includes("--cut");
-  const only = new Set(process.argv.slice(3).filter((a) => a !== "--cut"));
+  const { out, only, replace, cutOnly } = parseArgs(process.argv.slice(2));
   fs.mkdirSync(out, { recursive: true });
   const SEGMENTS = segments(out);
   const browser = await chromium.launch();
@@ -946,6 +1013,12 @@ async function main() {
     start += seg.seconds;
     const total = seg.parts.reduce((a, p) => a + p.seconds, 0);
     if (Math.abs(total - seg.seconds) > 1e-9) throw new Error(`${seg.name}: parts add up to ${total} s`);
+    const live = replace.get(seg.name.slice(0, 2));
+    if (live) {
+      Object.assign(entry, await liveSegment(context, seg, live, out));
+      console.log(`${seg.name}: ${entry.source}, ${entry.measured.toFixed(3)} s`);
+      continue;
+    }
     if (cutOnly || (only.size && !only.has(seg.name))) continue;
     const frameDir = fs.mkdtempSync(path.join(out, `.frames-${seg.name}-`));
     const stats = { captured: 0, unsettled: 0 };
@@ -960,14 +1033,14 @@ async function main() {
   }
   await browser.close();
   fs.writeFileSync(path.join(out, "timeline.json"), JSON.stringify({ fps: FPS, total: start, clips: timeline }, null, 2));
-  const missing = SEGMENTS.filter((s) => !fs.existsSync(path.join(out, `${s.name}.mp4`)));
+  const missing = timeline.filter((e) => !fs.existsSync(path.join(out, e.file)));
   if (missing.length) {
-    console.log(`full cut skipped: not rendered yet: ${missing.map((s) => s.name).join(", ")}`);
+    console.log(`full cut skipped: not rendered yet: ${missing.map((e) => e.clip).join(", ")}`);
     return;
   }
   // The full cut: segments back to back, re-encoded as one stream, with the voicemail excerpt.
   const list = path.join(out, ".concat.txt");
-  fs.writeFileSync(list, SEGMENTS.map((s) => `file '${path.join(out, s.name + ".mp4")}'`).join("\n") + "\n");
+  fs.writeFileSync(list, timeline.map((e) => `file '${path.join(out, e.file)}'`).join("\n") + "\n");
   const silent = path.join(out, ".silent.mp4");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, ...X264, silent]);
   const vmStart = timeline.find((e) => e.clip === VOICEMAIL.segment).start + VOICEMAIL.at;
@@ -981,7 +1054,8 @@ async function main() {
   ]);
   fs.rmSync(list);
   fs.rmSync(silent);
-  console.log(`full cut: ${duration(full).toFixed(3)} s (target ${start} s)`);
+  const swapped = timeline.filter((e) => e.source).map((e) => `${e.clip} (${e.source})`);
+  console.log(`full cut: ${duration(full).toFixed(3)} s (target ${start} s)` + (swapped.length ? `; live: ${swapped.join(", ")}` : ""));
 }
 
 main().catch((err) => {

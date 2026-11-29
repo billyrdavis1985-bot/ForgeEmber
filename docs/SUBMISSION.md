@@ -69,7 +69,7 @@ Rendering needs Node with Playwright and Chromium, plus ffmpeg; a Claude Code cl
 | 4 | 0:36–1:06 | 30 s | The voicemail plays for real (0:39–0:45) with its words as a caption. Then what Ember heard, the code's link to the invoice, and the HIGH hold: the number on file against the caller's. The drafted check opens | Live: `forgeember screen` vm-005, console refresh |
 | 5 | 1:06–1:24 | 18 s | Under the hood: the voicemail's decision trail (muse-ember-1.0, the voicemail specialist, the account "changed"). Then the five live calls from `traces/calls.jsonl` type in, with tokens, cost and Meta's response ids: $0.0020 | — |
 | 6 | 1:24–1:34 | 10 s | The next message: invoice 1052 isn't linked, and the rescreen keeps HIGH | Live: vm-007, console |
-| 7 | 1:34–1:48 | 14 s | A person acts: "approving needs a written record of how you checked", then the case's answer | **Live (recommended):** approve with no note is refused, approve with the note, reject the bank change |
+| 7 | 1:34–1:48 | 14 s | **Live (decided Nov 29):** a screen capture of the approval console. Approve with no note is refused, approve with the note, reject the bank change. Fallback if the capture fails: the rendered clip (the hold's "approving needs a written record", then the case's answer) | — |
 | 8 | 1:48–2:10 | 22 s | The same engine, 4.4 s each with a label: lookalike domain, fake vendor (tool call), hidden text layer, screen recording, same invoice twice | — |
 | 9 | 2:10–2:38 | 28 s | At scale: panels count up over the real result cards: 6,458 emails for $1.75, 96.6% (118 missed), 98.7% of receipt totals, 10 of 10 attacks, 2 of 18 | — |
 | 10 | 2:38–2:54 | 16 s | The budget: the $9.00 cap in code, what's spent, the chart drawing in, reconciled with Meta | 2 s of the Usage-page screenshot |
@@ -90,23 +90,38 @@ Each line fits its segment at a calm AI-voice pace. If a line comes out too long
 - **05** *(1:06)* "Under the hood, that was a live run on Muse Ember: five calls, from triage to a skeptic. Each one is in the trace with its tokens, its cost and Meta's response id. The whole voicemail cost a fifth of a cent."
 - **06** *(1:24)* "A voicemail about a different invoice stays separate. Screening the first invoice again never removes the caution."
 - **07** *(1:34)*
-  - With the rendered clip: "And a person acts. Approving this payment needs a written record of how it was checked; without one, the console refuses. The right move: hold it, and call the number on file."
-  - With the live console: "To pay, the owner must say how they checked. With no note, the approval is refused. Write the check, approve the real invoice, reject the bank change."
+  - Live console (decided): "To pay, the owner must say how they checked. With no note, the approval is refused. Write the check, approve the real invoice, reject the bank change."
+  - Only if the fallback clip is used: "And a person acts. Approving this payment needs a written record of how it was checked; without one, the console refuses. The right move: hold it, and call the number on file."
 - **08** *(1:48)* "The same engine catches a lookalike domain, a fake vendor exposed by a lookup tool, hidden text in a PDF, a payee change in a screen recording, and the same invoice sent twice."
 - **09** *(2:10)* "It's cheap enough to run on everything: six thousand four hundred fifty-eight emails for a dollar seventy-five. Ninety-six point six percent of real phishing went to review; a hundred and eighteen were missed. Receipt photos: ninety-eight point seven percent of totals right. Ten of ten frozen attacks defended. And on tricky ordinary mail, two of eighteen routine messages interrupted the owner."
 - **10** *(2:38)* "Going over ten dollars would disqualify us, so a nine-dollar cap lives in our code. Every call is reserved, traced and reconciled with Meta's own usage page. Total: just over four dollars." *(Match the final ⟨$Z⟩.)*
 - **11** *(2:54)* "Every decision replays at this link."
 
-**For the live console segments (3, 4, 6 and 7, optional)**
+**Segment 7, the live console capture (decided Nov 29)**
+
+Prepare, off camera:
 - Set the key before recording (`read -rsp "Paste key, then Enter: " MODEL_API_KEY && export MODEL_API_KEY && echo`), never on camera.
-- Big terminal font (Ctrl+= in VS Code), other tabs closed.
 - Stop any console that is still running (Ctrl+C in its terminal; an old one keeps the old queue open and holds port 8000).
-- Start the hold queue fresh, keeping the old one, then put invoice 1047 in it **off camera**, so segment 3 opens on hold #1 already waiting. The queue is `var/holds.sqlite` (plus its `-wal`/`-shm` files):
+- Start the hold queue fresh, keeping the old one, then put invoice 1047 in it **off camera**, so it becomes hold #1. The queue is `var/holds.sqlite` (plus its `-wal`/`-shm` files):
   `d=var/archive/$(date +%Y%m%d-%H%M%S) && mkdir -p "$d" && mv var/holds.sqlite* "$d"/`
   `ls var/holds.sqlite* 2>/dev/null || echo "queue is fresh"` must print `queue is fresh`.
   `uv run forgeember screen fixtures/invoices/inv-007-marrowvale-1047.pdf --stage demo --live` must say **hold #1** when vm-005 links to it later.
+- Then screen the voicemail, still off camera: `uv run forgeember screen fixtures/voicemails/vm-005-1047-new-bank.mp3 --stage demo --live`. It must say it follows up on hold #1, which is now HIGH and "check first". The two screens cost about half a cent; approving and rejecting call no model.
 - Second terminal: `uv run forgeember console` (http://localhost:8000 in the Windows browser). If it says the address is already in use, an old console is still running: `ss -ltnp | grep ':8000'` shows its pid to stop, or use `--port 8010` and open http://localhost:8010. Live calls use the `demo` stage (each item costs well under a cent).
 - Rehearsed on Nov 27: vm-005 linked to the waiting 1047 hold and turned it HIGH; vm-007 (invoice 1052) stayed separate.
+
+Record:
+1. Open the console in the browser and close other tabs. Make it full screen at 1920×1080 if you can, and zoom to 125% so the text reads on video. Copy the note to paste: `Called 01632 960481 on file: Marrowvale has not changed banks`.
+2. Record the screen for 20–25 s (Win+Alt+R records the active window on Windows; OBS works too):
+   1. click Approve on hold #1 with the note empty: the red refusal appears;
+   2. paste the note and click Approve;
+   3. click Reject on the bank-change hold.
+
+   Go at a calm pace: the slot is 14 s.
+3. Note the second where you start (just before the first click), then swap it in:
+   `node scripts/video/render_clips.js var/video --cut --replace 07=PATH/TO/console.mp4@START`
+   It takes exactly 14 s from START, scales to 1920×1080 at 30 fps, drops the recording's sound and adds the chapter chip, a "Live screen capture" badge and the same wipes. If less than 14 s remain, it refuses and says how much earlier to start or how much more to record. You can also send the recording and the start second to Claude to do the swap.
+4. Mix the narration as before, with the live line for 07.
 
 ## Proof of usage (Dec 1)
 
