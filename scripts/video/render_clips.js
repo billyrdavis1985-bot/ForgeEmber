@@ -219,9 +219,9 @@ async function targetY(page, id, offset) {
   );
 }
 
-// A frame counts only once two captures in a row are identical: right after a jump, Chromium
-// can still show tiles from the old position (or the last page), and a held frame would keep
-// that glitch on screen for seconds. Returns false if the frame never settled.
+// A safeguard: a frame counts only once two captures in a row are identical, so a capture
+// taken mid-repaint can't be held on screen for seconds (held frames are copied). Returns
+// false if the frame never settled; the run reports how many didn't.
 async function stableShot(page, file) {
   const paint = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await paint();
@@ -240,7 +240,7 @@ async function stableShot(page, file) {
 }
 
 async function renderPart(context, part, frameDir, startIndex, stats) {
-  // A fresh tab per page: no tiles left over from the page before.
+  // A fresh tab per page, so nothing carries over from the page before.
   const page = await context.newPage();
   if (part.file) await page.goto("file://" + part.file);
   else await page.goto(BASE + part.url);
@@ -393,8 +393,8 @@ async function main() {
   const list = path.join(out, ".concat.txt");
   fs.writeFileSync(list, CLIPS.map((c) => `file '${path.join(out, c.name + ".mp4")}'`).join("\n") + "\n");
   const silent = path.join(out, ".silent.mp4");
-  // Re-encoded, not stream-copied: a copied join of separate encodes can decode with pieces of
-  // the previous clip after a seek.
+  // Re-encoded as one stream (not stream-copied), with a keyframe each second, so the cut
+  // seeks and trims cleanly in any editor.
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, ...X264, silent]);
   const vmStart = timeline.find((e) => e.clip === VOICEMAIL.clip).start + VOICEMAIL.at;
   const full = path.join(out, "forgeember-footage-3min.mp4");
