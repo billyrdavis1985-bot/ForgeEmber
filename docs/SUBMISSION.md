@@ -38,8 +38,10 @@ The story is invoice 1047 from Marrowvale Couriers. A voicemail asks to pay it t
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1 --directory site &   # serve the committed site/
 node scripts/video/render_clips.js var/video                      # 11 segments + forgeember-footage-3min.mp4 + timeline.json
-uv run python scripts/video/mix_voice.py var/video/forgeember-footage-3min.mp4 var/video/timeline.json var/video/voice var/video/forgeember-3min.mp4
+uv run python scripts/video/mix_voice.py var/video/forgeember-footage-3min.mp4 var/video/timeline.json var/video/voice var/video/forgeember-3min.mp4 --burn
 ```
+
+The mixer also writes `forgeember-3min.srt`: captions timed to where each voice line actually plays. `--burn` draws them into the picture at the bottom, for people who watch with the sound off; upload the `.srt` too where the platform takes one.
 
 Rendering needs Node with Playwright and Chromium, plus ffmpeg; a Claude Code cloud session has them, so the footage can be rendered there and downloaded. Render again after the Dec 1 site build, so the budget figures in segment 10 show the final total.
 
@@ -70,8 +72,8 @@ Rendering needs Node with Playwright and Chromium, plus ffmpeg; a Claude Code cl
 | 5 | 1:06–1:24 | 18 s | Under the hood: the voicemail's decision trail (muse-ember-1.0, the voicemail specialist, the account "changed"). Then the five live calls from `traces/calls.jsonl` type in, with tokens, cost and Meta's response ids: $0.0020 | — |
 | 6 | 1:24–1:34 | 10 s | The next message: invoice 1052 isn't linked, and the rescreen keeps HIGH | Live: vm-007, console |
 | 7 | 1:34–1:48 | 14 s | **Live (decided Nov 29):** a screen capture of the approval console. Approve with no note is refused, approve with the note, reject the bank change. Fallback if the capture fails: the rendered clip (the hold's "approving needs a written record", then the case's answer) | — |
-| 8 | 1:48–2:10 | 22 s | The same engine, 4.4 s each with a label: lookalike domain, fake vendor (tool call), hidden text layer, screen recording, same invoice twice | — |
-| 9 | 2:10–2:38 | 28 s | At scale: panels count up over the real result cards: 6,458 emails for $1.75, 96.6% (118 missed), 98.7% of receipt totals, 10 of 10 attacks, 2 of 18 | — |
+| 8 | 1:48–2:08 | 20 s | The same engine, 4 s each with a label: lookalike domain, fake vendor (tool call), hidden text layer, screen recording, same invoice twice | — |
+| 9 | 2:08–2:38 | 30 s | At scale: panels count up beside the real result cards, each held at least 4 s: 6,458 emails for $1.75, 96.6% (118 missed), 98.7% of receipt totals, 10 of 10 attacks, 2 of 18 | — |
 | 10 | 2:38–2:54 | 16 s | The budget: the $9.00 cap in code, what's spent, the chart drawing in, reconciled with Meta | 2 s of the Usage-page screenshot |
 | 11 | 2:54–3:00 | 6 s | End card: replay link and repo | AI avatar sign-off |
 
@@ -79,7 +81,7 @@ Every graphic (chapter chips, the "Recorded live run" badge, callouts, highlight
 
 **Narration** (about 330 words, numbers spelled the way they should be said)
 
-Each line fits its segment at a calm AI-voice pace. If a line comes out too long, shorten the words; never speed up the voice. Save each line as its own file: `01` to `11`, with `04a` and `04b`.
+Each line fits its segment at a calm AI-voice pace. If a line comes out too long, shorten the words; never speed up the voice. Save each line as its own file: `01` to `11`, with `04a` and `04b`. The same lines are in `scripts/video/narration.json`, which the mixer uses for the captions (a test keeps the two identical).
 
 - **01** *(0:00)* "An invoice is waiting to be paid. Then a voicemail: we've changed banks. Would you pay it?"
 - **02** *(0:10)* "This is ForgeEmber. It screens everything a small business receives, on Meta's Muse Ember. Ember proposes. Code decides. A person acts."
@@ -93,7 +95,7 @@ Each line fits its segment at a calm AI-voice pace. If a line comes out too long
   - Live console (decided): "To pay, the owner must say how they checked. With no note, the approval is refused. Write the check, approve the real invoice, reject the bank change."
   - Only if the fallback clip is used: "And a person acts. Approving this payment needs a written record of how it was checked; without one, the console refuses. The right move: hold it, and call the number on file."
 - **08** *(1:48)* "The same engine catches a lookalike domain, a fake vendor exposed by a lookup tool, hidden text in a PDF, a payee change in a screen recording, and the same invoice sent twice."
-- **09** *(2:10)* "It's cheap enough to run on everything: six thousand four hundred fifty-eight emails for a dollar seventy-five. Ninety-six point six percent of real phishing went to review; a hundred and eighteen were missed. Receipt photos: ninety-eight point seven percent of totals right. Ten of ten frozen attacks defended. And on tricky ordinary mail, two of eighteen routine messages interrupted the owner."
+- **09** *(2:08)* "It's cheap enough to run on everything: six thousand four hundred fifty-eight emails for a dollar seventy-five. Ninety-six point six percent of real phishing went to review; a hundred and eighteen were missed. Receipt photos: ninety-eight point seven percent of totals right. Ten of ten frozen attacks defended. And on tricky ordinary mail, two of eighteen routine messages interrupted the owner."
 - **10** *(2:38)* "Going over ten dollars would disqualify us, so a nine-dollar cap lives in our code. Every call is reserved, traced and reconciled with Meta's own usage page. Total: just over four dollars." *(Match the final ⟨$Z⟩.)*
 - **11** *(2:54)* "Every decision replays at this link."
 
