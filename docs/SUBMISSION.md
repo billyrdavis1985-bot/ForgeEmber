@@ -1,28 +1,28 @@
 # Submission package
 
-What goes into the hackathon form, and the script for the 3-minute video. The checklist itself is in [`RULES.md`](RULES.md) and [`PLAN.md`](PLAN.md). The one value left to fill is the final total spent, ⟨$Z⟩: read it from the ledger on Dec 1, after the video's live calls (it was $3.66 on Nov 25).
+What goes into the hackathon form, and the script for the 3-minute video. The checklist itself is in [`RULES.md`](RULES.md) and [`PLAN.md`](PLAN.md). The one value left to fill is the final total spent, ⟨$Z⟩: read it from the ledger on Dec 1, after the video's live calls (it was $4.14 on Nov 28).
 
 ## Project description (for the form)
 
 **Name:** ForgeEmber
 
-**Tagline:** Screens every email, invoice, receipt photo and voicemail a small business receives, for a fraction of a cent each. Ember proposes; code decides.
+**Tagline:** Screens every email, invoice, receipt photo, voicemail and screen recording a small business receives, for a fraction of a cent each. Ember proposes; code decides.
 
 **Short description (about 60 words):**
 
-> ForgeEmber screens every email, invoice, receipt photo and voicemail a small business receives with Muse Ember, for a fraction of a cent each. Ember proposes and code decides: every claim quotes its source, code checks quotes, totals, IBANs and the accounts on file, and payments or bank-detail changes are always held for a person. 6,458 emails screened for $1.75; 998 real receipt photos read with 98.7% of totals correct.
+> ForgeEmber screens every email, invoice, receipt photo, voicemail and screen recording a small business receives with Muse Ember, for a fraction of a cent each. Ember proposes and code decides: every claim quotes its source, code checks it against the source and the business's own records, and payments or bank-detail changes are always held for a person. 6,458 emails screened for $1.75; 998 real receipt photos read with 98.7% of totals correct.
 
-**Long description (about 250 words):**
+**Long description (about 350 words):**
 
-> **The problem.** Small businesses lose money to invoice fraud, "our bank details have changed" emails and fake calls from the boss. They have no security team, and checking every item by hand is too slow. A frontier model on every item has been too expensive.
+> **The problem.** Small businesses lose money to invoice fraud, "our bank details have changed" emails and fake calls from the boss. They have no security team, checking every item by hand is too slow, and a frontier model on every item has been too expensive.
 >
-> **What ForgeEmber does.** Every inbound item is screened end to end: emails, PDF invoices, scanned and photographed documents, and voicemails. Code checks the sender first (lookalike domains, executive impersonation, diverted replies, prompt injection, file-type tricks). Muse Ember triages at minimal reasoning effort and calls specialists only when needed: a document specialist reads invoices and receipts straight from PDFs and photos, a voicemail specialist listens to recordings, and an identity specialist calls a read-only lookup tool to check who an email claims to be from. Every claim quotes its source, and code verifies the quotes, the arithmetic, the IBAN checksum and the account on file. Only `policy.py` decides. Payments and bank-detail changes are always held for a named person, and every hold says what to do next: call the vendor on the number in your records, not one in the message. A later message about the same invoice is linked to its hold, and approving a hold that needs a check requires a written record of how it was checked.
+> **What ForgeEmber does.** It screens every inbound item end to end: emails, PDF invoices, scans and photos, voicemails and screen recordings. Code reads every item first (lookalike domains, executive impersonation, diverted replies, prompt injection, hidden text). Muse Ember triages at minimal reasoning effort and calls specialists only when needed: for documents and photos, voicemails and screen recordings, plus an identity specialist that calls a read-only lookup tool. Every claim quotes its source. Code verifies the quotes, the arithmetic, the IBAN and the account on file, and only `policy.py` decides. Payments and bank-detail changes are always held for a person, with a next step from the business's own records: call the vendor on the number on file, not one in the message. A later message about the same invoice is linked to its hold.
 >
-> **Results.** 6,458 emails (3,458 real phishing emails from the Nazario corpus) for $1.75 in model calls, $0.27 per 1,000: 3,340 of the 3,458 phishing emails (96.6%) went to review, and 9 of 3,000 synthetic benign emails (from 9 templates) were false alarms. 998 real receipt photos (CORD) in, expense records out: 98.7% of totals read correctly against human labels, for $0.76. All 25 labeled fixtures got the right risk and held actions, including fraud by voicemail, a bank change shown in a screen recording, and a fake vendor caught through a tool call. A suite of 10 attacks, frozen before the run (lookalike letters, hidden PDF text, injections in photos and voicemails, an account number posing as an invoice number), was defended 10 of 10. On 25 tricky but legitimate messages we wrote and labeled before running them, 2 of 18 routine ones interrupted the owner and none of the 7 that needed a check was missed.
+> **Results.** 6,458 emails for $1.75 ($0.27 per 1,000): 3,340 of 3,458 real phishing emails from the Nazario corpus (96.6%) went to review, with 9 false alarms in 3,000 synthetic benign emails (from 9 templates). 998 real receipt photos (CORD): 98.7% of totals read correctly, for $0.76. All 25 labeled fixtures were right on risk and held actions, including voicemail fraud, a bank change in a screen recording and a fake vendor caught through a tool call. A frozen suite of 10 attacks was defended 10 of 10. On 25 tricky legitimate messages we wrote and labeled before running, 2 of 18 routine ones interrupted the owner and none of the 7 that needed a check was missed.
 >
-> **Budget.** Going over $10 disqualifies us, so the $9.00 cap is enforced in code: each call reserves its worst-case cost first and settles at the API's reported usage. Every call is one line in the committed trace, reconciled against Meta's Usage page. Total spent: ⟨$Z⟩.
+> **Budget.** Going over $10 disqualifies us, so a $9.00 cap is enforced in code: each call reserves its worst-case cost first and settles at the API's reported usage. Every call is one line in the committed trace, reconciled with Meta's Usage page. Total spent: ⟨$Z⟩.
 >
-> **Built with:** Muse Ember for every agent; Muse Code (Spark) for code review.
+> **Built with:** Muse Ember for every agent. Built solo by Billy Davis, with Muse Code (Muse Spark) and Claude Code as AI coding assistants.
 
 **Meta tooling used** (25% of the score, so name each one): Responses API · reasoning-effort levels (minimal for triage, low for specialists) · strict structured output (`text.format` JSON schema) · native PDF, image, audio and video input · prompt caching (about 46% of input tokens cached, over $0.75 saved) · the input-token count endpoint (bounds audio and video calls before they're made) · function calling (a read-only `lookup_vendor` tool; code checks every answer) · multi-agent on Ember (coordinator, document, voicemail, video, identity, risk and skeptic agents, plus a handoff drafter that writes verification messages from code's facts only) · Muse Code.
 
