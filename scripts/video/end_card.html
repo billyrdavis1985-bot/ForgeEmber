@@ -24,5 +24,18 @@
   <p class="row"><span>Code, traces, budget</span>github.com/billyrdavis1985-bot/ForgeEmber</p>
   <p class="foot">Built solo by Billy Davis on Muse Ember (muse-ember-1.0) · every product screen in this video is a real capture</p>
 </main>
+<script>
+  // Driven frame by frame by scripts/video/render_clips.js: each line rises in, in turn.
+  const items = [...document.querySelectorAll("h1, .tag, .row, .foot")];
+  items.forEach((el) => (el.style.opacity = 0));
+  window.__fe_frame = (t) => {
+    items.forEach((el, i) => {
+      const q = Math.max(0, Math.min(1, (t - 0.15 - i * 0.35) / 0.5));
+      const e = 1 - Math.pow(1 - q, 3);
+      el.style.opacity = e;
+      el.style.transform = `translateY(${(1 - e) * 16}px)`;
+    });
+  };
+</script>
 </body>
 </html>

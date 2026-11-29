@@ -565,3 +565,20 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Plan:** `docs/SUBMISSION.md`'s video section is rewritten for this format: the timeline, narration sized to each segment, which shots can be swapped for a live capture or an AI scene of the same length, and rules for the AI parts (real product screens only, licensed voices and music, nothing on the Meta API account, a disclosure line).
 - **Found:** the site's audio players load lazily (`preload="none"`), so seeking one waited forever. The renderer now loads the media first and times out instead of hanging. A player set to play in headless Chromium stalls at 0:00, so the clip seeks a paused player instead.
 - **Spend:** none.
+
+---
+
+## 2026-11-29: the video footage, v2: camera, motion graphics, the live run up close
+
+**Who:** Claude, after Billy watched v1 ("tighten it up, make it more flashy, show the details of the live work"). Offline, no live calls.
+
+- **Camera:** instead of scrolling, the page body pans and zooms onto the element or exact phrase being narrated. Moves ease between framings, and Chromium re-renders at each scale, so zoomed text stays sharp.
+- **Graphics:** a layer above the page, outside the camera:
+  - chapter chips, and a "Recorded live run · muse-ember-1.0" badge dated from the latest scenario report;
+  - callouts with connector lines, and a highlighter sweep over exact phrases;
+  - the voicemail's words as a caption while it plays;
+  - title cards over a blurred page, panels that count up to the site's own figures, and wipes between segments.
+- **The live work:** a new segment shows the voicemail's decision trail (the model, the voicemail specialist, code's account check). It then shows the five model calls of that recorded run, read from `traces/calls.jsonl` when the footage is rendered: agent, prompt, effort, tokens, cost, and Meta's response id. They total $0.0020, the same as the case page.
+- **Timeline:** 11 segments, still exactly 180 s. The narration in `docs/SUBMISSION.md` was rewritten to match (about 330 words).
+- **Found:** the slow push-in compounded frame by frame, so it zoomed out of the picture within seconds. The push-in is now applied to the camera position instead.
+- **Spend:** none.

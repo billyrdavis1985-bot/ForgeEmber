@@ -3,7 +3,7 @@
     uv run python scripts/video/mix_voice.py FOOTAGE.mp4 TIMELINE.json VOICE_DIR OUT.mp4
 
 FOOTAGE and TIMELINE come from scripts/video/render_clips.js. VOICE_DIR holds one audio file
-per narration line, named by segment as in docs/SUBMISSION.md: 01.mp3 ... 10.mp3, with
+per narration line, named by segment as in docs/SUBMISSION.md: 01.mp3 ... 11.mp3, with
 segment 4 in two parts, 04a (before the voicemail plays) and 04b (after it). Any of
 mp3/wav/m4a. A line that would run past its window is refused, so the cut can't drift: the
 output is exactly as long as the footage (3:00.000), with the footage's own audio (the
