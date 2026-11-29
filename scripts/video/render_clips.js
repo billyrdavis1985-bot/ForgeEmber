@@ -295,7 +295,7 @@ function segments(out) {
         fit(0.3, 1.8, T(".holdbox", "01632960735"), 0.95, 1.45),
         spot(2, 7, T(".holdbox", "01632960735")),
         mark(2, 7, phrase(".holdbox", "01632960735", "approving needs a written record of how you checked")),
-        callout(2.2, 7, phrase(".holdbox", "01632960735", "approving needs a written record of how you checked"), "No record of the check, no approval: the console refuses it"),
+        callout(2.2, 7, phrase(".holdbox", "01632960735", "approving needs a written record of how you checked"), "No record of the check, no approval: the console refuses it", "above"),
         { kind: "click", at: 7.2, target: T("summary", "The answer") },
         fit(7.3, 8.6, T("details", "The answer"), 0.92, 1.4),
         spot(8.6, 14, T("details", "The answer")),
