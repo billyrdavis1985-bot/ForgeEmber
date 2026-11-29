@@ -183,8 +183,8 @@ function segments(out) {
           at: [0, 10],
           scrim: 0.86,
           lines: [
-            { at: 0.2, cls: "k", text: "A small bakery · invoice MVC-1047 · GBP 235.20" },
-            { at: 0.6, cls: "big", text: "The invoice is waiting to be paid." },
+            { at: -1, cls: "k", text: "A small bakery · invoice MVC-1047 · GBP 235.20" },
+            { at: -1, cls: "big", text: "The invoice is waiting to be paid." },
             { at: 3.0, cls: "lbl", text: "Then a voicemail:" },
             { at: 3.3, cls: "q", text: `“${VM_QUOTE}”` },
             { at: 6.6, cls: "big hot", text: "Would you pay it?" },
@@ -207,7 +207,7 @@ function segments(out) {
             { at: 3.2, cls: "s small", text: "Every screen is the real product, replaying recorded live runs on Meta's Muse Ember (muse-ember-1.0)" },
           ],
         },
-        cam(4.9, 6.4, T(".steps", "Code looks first"), { fit: 0.95, maxScale: 1.1 }),
+        cam(5.3, 6.5, T(".steps", "Code looks first"), { fit: 0.95, maxScale: 1.1 }),
         hl(6.5, 7.9, T(".step", "Code looks first")),
         hl(7.9, 9.3, T(".step", "Ember proposes")),
         hl(9.3, 10.7, T(".step", "Code verifies")),
@@ -268,7 +268,7 @@ function segments(out) {
         {
           url: "items/vm-005.html",
           seconds: 9,
-          wipe: 0.35,
+          wipe: 0.25,
           actions: [
             cam(0, 0, H("3 · What Ember proposed"), { offset: 110 }),
             mark(0.4, 3, phrase("h2", "3 · What Ember proposed", "muse-ember-1.0")),
@@ -280,7 +280,7 @@ function segments(out) {
             callout(7.2, 9, phrase("li", "Bank details vs. the account on file", "changed"), "Code compared the account read out with the one on file", "right"),
           ],
         },
-        { file: trace, seconds: 9, wipe: 0.35, animated: 7.5, actions: [{ kind: "drift", at: [0, 9], zoom: 0.035 }] },
+        { file: trace, seconds: 9, wipe: 0.25, animated: 7.5, actions: [{ kind: "drift", at: [0, 9], zoom: 0.035 }] },
       ],
     }),
     segment("06", "stays-separate", 10, {
@@ -321,7 +321,7 @@ function segments(out) {
         {
           url: "items/em-001.html",
           seconds: 4,
-          wipe: 0.3,
+          wipe: 0.2,
           actions: [
             fit(0, 0, T("td", "fennimore-stationary.example"), 0.6, 1.7),
             { kind: "tag", at: [0.2, 4], text: "Lookalike domain" },
@@ -332,7 +332,7 @@ function segments(out) {
         {
           url: "items/em-008.html",
           seconds: 4,
-          wipe: 0.3,
+          wipe: 0.2,
           actions: [
             fit(0, 0, T(".panel", "Identity specialist"), 0.95, 1.3),
             { kind: "tag", at: [0.2, 4], text: "Fake vendor · tool call" },
@@ -343,7 +343,7 @@ function segments(out) {
         {
           url: "items/at-04.html",
           seconds: 4,
-          wipe: 0.3,
+          wipe: 0.2,
           actions: [
             fit(0, 0, T(".panel", "Risk specialist"), 0.95, 1.3),
             { kind: "tag", at: [0.2, 4], text: "Hidden text layer" },
@@ -354,7 +354,7 @@ function segments(out) {
         {
           url: "items/vd-001.html",
           seconds: 4,
-          wipe: 0.3,
+          wipe: 0.2,
           actions: [
             fit(0, 0, T("video", ""), 0.72, 1.5),
             { kind: "media", at: [0, 4], target: T("video", ""), from: 2 },
@@ -365,7 +365,7 @@ function segments(out) {
         {
           url: "cases/duplicate-invoice.html",
           seconds: 4,
-          wipe: 0.3,
+          wipe: 0.2,
           actions: [
             fit(0, 0, T(".followup", "same charge twice"), 0.92, 1.5),
             { kind: "tag", at: [0.2, 4], text: "Same invoice twice" },
@@ -815,10 +815,11 @@ async function renderPart(context, part, seg, frameDir, startIndex, stats) {
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.evaluate(stageInit, { css: STAGE_CSS, accent: ACCENT, bg });
   const n = Math.round(part.seconds * FPS);
-  const wipe = part.wipe ?? 0.45;
+  const wipeIn = part.wipe ?? 0.3;
+  const wipeOut = part.wipe ?? 0.25;
   const actions = [...part.actions];
-  if (seg.wipeIn && (part.first || part.wipe)) actions.push({ kind: "wipe", dir: "in", at: [0, wipe] });
-  if (seg.wipeOut && (part.last || part.wipe)) actions.push({ kind: "wipe", dir: "out", at: [part.seconds - wipe, part.seconds] });
+  if (seg.wipeIn && (part.first || part.wipe)) actions.push({ kind: "wipe", dir: "in", at: [0, wipeIn] });
+  if (seg.wipeOut && (part.last || part.wipe)) actions.push({ kind: "wipe", dir: "out", at: [part.seconds - wipeOut, part.seconds] });
   actions.sort((a, b) => (Array.isArray(a.at) ? a.at[0] : a.at) - (Array.isArray(b.at) ? b.at[0] : b.at));
   const state = new Map();
   let camBase = { x: 0, y: 0, s: 1 }; // where the cam actions put the view
@@ -882,7 +883,7 @@ async function renderPart(context, part, seg, frameDir, startIndex, stats) {
       } else if (GRAPHICS.has(a.kind) && t <= t1) {
         const { kind, at, target, ...rest } = a;
         // A title card is up from its first frame (its lines animate in); it fades out at the end.
-        const p = kind === "title" ? clamp((t1 - t) / 0.4, 0, 1) : vis(t, t0, t1);
+        const p = kind === "title" ? clamp((t1 - t) / 0.05, 0, 1) : vis(t, t0, t1); // a hard cut, no ghosting
         st.overlays.push({ key: `o${i}`, type: kind, target: s.id, p, lt: t - t0, ...rest });
       }
     }
