@@ -627,3 +627,14 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Limits:** offline, so no DNS blocklists, which can't be replayed for years-old mail, so its phishing figure is a floor; no training on the business's mail; one baseline only.
 - **Spend:** none.
 
+
+---
+
+## 2026-11-30: form text, and a dry run of the Dec 1 voice mix
+
+**Who:** Claude, from two outside reviews of the v4 cut. Offline, no live calls.
+
+- **Form text:** the long description now gives the SpamAssassin baseline with its limit (offline, no DNS blocklists) and its zero false alarms. The budget line now says the ledger total sits above Meta's usage figure on purpose, because failed calls keep their worst-case reservation.
+- **Dry run of the voice mix:** a robotic offline voice (espeak-ng, 160 words a minute) read every line, and `mix_voice.py --burn` laid it over the v4 footage. Every line fits its window: the tightest are 09 (25.3 of 30 s) and 05 (13.9 of 18 s). The output is 180.000 s, with the voicemail audio still under the voice. The scratch voice is for timing only and is not committed.
+- **Video:** unchanged. The v4 cut is the PR #57 render; the final render follows the Dec 1 site build.
+- **Spend:** none.
