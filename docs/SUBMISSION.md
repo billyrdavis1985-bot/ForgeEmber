@@ -38,10 +38,10 @@ The story is invoice 1047 from Marrowvale Couriers. A voicemail asks to pay it t
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1 --directory site &   # serve the committed site/
 node scripts/video/render_clips.js var/video                      # 11 segments + forgeember-footage-3min.mp4 + timeline.json
-uv run python scripts/video/mix_voice.py var/video/forgeember-footage-3min.mp4 var/video/timeline.json var/video/voice var/video/forgeember-3min.mp4 --burn
+uv run python scripts/video/mix_voice.py var/video/forgeember-footage-3min.mp4 var/video/timeline.json var/video/voice var/video/forgeember-3min.mp4
 ```
 
-The mixer also writes `forgeember-3min.srt`: captions timed to where each voice line actually plays. `--burn` draws them into the picture at the bottom, for people who watch with the sound off; upload the `.srt` too where the platform takes one.
+The mixer also writes `forgeember-3min.srt`: captions timed to where each voice line actually plays. It goes up to YouTube as the video's caption track (see [Upload to YouTube](#upload-to-youtube-dec-1)), so the captions stay off the picture: burned in, they would cover detail at the bottom of the frame in segments 4, 8 and 9. `--burn` draws them in, for a platform that takes no caption file.
 
 Rendering needs Node with Playwright and Chromium, plus ffmpeg; a Claude Code cloud session has them, so the footage can be rendered there and downloaded. Render again after the Dec 1 site build, so the budget figures in segment 10 show the final total.
 
@@ -124,6 +124,36 @@ Record:
    `node scripts/video/render_clips.js var/video --cut --replace 07=PATH/TO/console.mp4@START`
    It takes exactly 14 s from START, scales to 1920×1080 at 30 fps, drops the recording's sound and adds the chapter chip, a "Live screen capture" badge and the same wipes. If less than 14 s remain, it refuses and says how much earlier to start or how much more to record. You can also send the recording and the start second to Claude to do the swap.
 4. Mix the narration as before, with the live line for 07.
+
+## Upload to YouTube (Dec 1)
+
+Upload early on Dec 1, not at the deadline: YouTube makes a low-resolution version available first and 1080p later. Submit the link only once the player's quality menu offers 1080p.
+
+1. **Upload** `forgeember-3min.mp4`. Visibility: Public, or Unlisted if the official rules allow it (Private won't play for judges). Audience: not made for kids. Video language: English.
+2. **Captions:** in YouTube Studio, the video's Subtitles section → English → upload file, with timing → `forgeember-3min.srt`. Without it, YouTube's automatic captions would garble the numbers.
+3. **Title:** `ForgeEmber: Ember proposes, code decides, a person acts (3-minute demo)`
+4. **Description.** The timestamps become the player's chapter markers. YouTube needs the first at 0:00 and each chapter at least 10 s long, so the 6-second end card shares the budget chapter. If the rendered clip stands in for the live console, the 1:34 chapter drops "(live)".
+
+   ```text
+   ForgeEmber screens every email, invoice, receipt photo, voicemail and screen recording a small business receives with Meta's Muse Ember, for a fraction of a cent each. Ember proposes and code decides: payments and bank-detail changes are always held for a person.
+
+   Replay every decision, no key needed: https://billyrdavis1985-bot.github.io/ForgeEmber/
+   Code, traces and budget: https://github.com/billyrdavis1985-bot/ForgeEmber
+
+   Narration is AI-generated; every product screen is a real capture. All people, companies and numbers are fictional.
+
+   0:00 Would you pay it?
+   0:10 Meet ForgeEmber
+   0:22 The invoice
+   0:36 The voicemail
+   1:06 Under the hood: the live run
+   1:24 The next message
+   1:34 A person acts (live)
+   1:48 The same engine
+   2:08 At scale
+   2:38 The budget
+   ```
+5. **The link:** in the README, replace `_link goes here on Dec 1_` with `[ForgeEmber in 3 minutes](https://youtu.be/…)`; preflight checks it. Then paste it into the form.
 
 ## Proof of usage (Dec 1)
 
