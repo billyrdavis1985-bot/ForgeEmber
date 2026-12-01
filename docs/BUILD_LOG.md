@@ -637,4 +637,6 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Form text:** the long description now gives the SpamAssassin baseline with its limit (offline, no DNS blocklists) and its zero false alarms. The budget line now says the ledger total sits above Meta's usage figure on purpose, because failed calls keep their worst-case reservation.
 - **Dry run of the voice mix:** a robotic offline voice (espeak-ng, 160 words a minute) read every line, and `mix_voice.py --burn` laid it over the v4 footage. Every line fits its window: the tightest are 09 (25.3 of 30 s) and 05 (13.9 of 18 s). The output is 180.000 s, with the voicemail audio still under the voice. The scratch voice is for timing only and is not committed.
 - **Video:** unchanged. The v4 cut is the PR #57 render; the final render follows the Dec 1 site build.
+- **YouTube (Billy decided):** the video goes on YouTube, with the captions as a caption track rather than burned in, because burned-in captions covered detail at the bottom of the frame in the dry run. SUBMISSION.md now has the upload steps, title, description and chapters.
+- **Preflight rehearsal:** in a scratch copy, with placeholders for the four Dec 1 items (a youtu.be link, the total, a PNG, a JSON trajectory), all 11 checks pass. Nothing from it was committed.
 - **Spend:** none.
