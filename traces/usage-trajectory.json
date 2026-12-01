@@ -1,20 +1,20 @@
 {
  "schema": "forgeember.usage-trajectory.v1",
  "model": "muse-ember-1.0",
- "calls": 11823,
+ "calls": 11834,
  "totals": {
-  "cost_nusd": 4136199108,
-  "cost_usd": 4.136199,
-  "input_tokens": 17209442,
-  "output_tokens": 4465924
+  "cost_nusd": 4139577608,
+  "cost_usd": 4.139578,
+  "input_tokens": 17224377,
+  "output_tokens": 4469694
  },
  "by_stage": {
   "demo": {
-   "calls": 547,
-   "cost_nusd": 144723156,
-   "input_tokens": 863590,
-   "output_tokens": 204715,
-   "cost_usd": 0.144723
+   "calls": 558,
+   "cost_nusd": 148101656,
+   "input_tokens": 878525,
+   "output_tokens": 208485,
+   "cost_usd": 0.148102
   },
   "dev": {
    "calls": 19,
@@ -48,7 +48,7 @@
  "by_outcome": {
   "failed": 79,
   "incomplete": 9,
-  "ok": 11725,
+  "ok": 11736,
   "rejected": 10
  },
  "daily": [
@@ -91,6 +91,14 @@
    "input_tokens": 345638,
    "output_tokens": 75554,
    "cost_usd": 0.060605
+  },
+  {
+   "date": "2026-12-01",
+   "calls": 11,
+   "cost_nusd": 3378500,
+   "input_tokens": 14935,
+   "output_tokens": 3770,
+   "cost_usd": 0.003378
   }
  ],
  "series": [
@@ -141969,11 +141977,143 @@
    "stage": "demo",
    "agent_role": "handoff",
    "outcome": "ok"
+  },
+  {
+   "seq": 11824,
+   "ts": "2026-12-01T02:30:29.814Z",
+   "cost_nusd": 394300,
+   "cumulative_cost_nusd": 4136593408,
+   "cumulative_cost_usd": 4.136593,
+   "input_tokens": 3518,
+   "output_tokens": 85,
+   "stage": "demo",
+   "agent_role": "coordinator",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11825,
+   "ts": "2026-12-01T02:30:33.618Z",
+   "cost_nusd": 682600,
+   "cumulative_cost_nusd": 4137276008,
+   "cumulative_cost_usd": 4.137276,
+   "input_tokens": 3706,
+   "output_tokens": 624,
+   "stage": "demo",
+   "agent_role": "document",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11826,
+   "ts": "2026-12-01T02:30:40.292Z",
+   "cost_nusd": 95800,
+   "cumulative_cost_nusd": 4137371808,
+   "cumulative_cost_usd": 4.137372,
+   "input_tokens": 958,
+   "output_tokens": 0,
+   "stage": "demo",
+   "agent_role": "coordinator",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11827,
+   "ts": "2026-12-01T02:30:42.149Z",
+   "cost_nusd": 288800,
+   "cumulative_cost_nusd": 4137660608,
+   "cumulative_cost_usd": 4.137661,
+   "input_tokens": 1238,
+   "output_tokens": 330,
+   "stage": "demo",
+   "agent_role": "coordinator",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11828,
+   "ts": "2026-12-01T02:30:42.733Z",
+   "cost_nusd": 97900,
+   "cumulative_cost_nusd": 4137758508,
+   "cumulative_cost_usd": 4.137759,
+   "input_tokens": 979,
+   "output_tokens": 0,
+   "stage": "demo",
+   "agent_role": "voicemail",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11829,
+   "ts": "2026-12-01T02:30:45.376Z",
+   "cost_nusd": 425400,
+   "cumulative_cost_nusd": 4138183908,
+   "cumulative_cost_usd": 4.138184,
+   "input_tokens": 1259,
+   "output_tokens": 599,
+   "stage": "demo",
+   "agent_role": "voicemail",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11830,
+   "ts": "2026-12-01T02:30:45.960Z",
+   "cost_nusd": 62400,
+   "cumulative_cost_nusd": 4138246308,
+   "cumulative_cost_usd": 4.138246,
+   "input_tokens": 624,
+   "output_tokens": 0,
+   "stage": "demo",
+   "agent_role": "risk",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11831,
+   "ts": "2026-12-01T02:30:47.833Z",
+   "cost_nusd": 402400,
+   "cumulative_cost_nusd": 4138648708,
+   "cumulative_cost_usd": 4.138649,
+   "input_tokens": 904,
+   "output_tokens": 624,
+   "stage": "demo",
+   "agent_role": "risk",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11832,
+   "ts": "2026-12-01T02:30:48.435Z",
+   "cost_nusd": 51900,
+   "cumulative_cost_nusd": 4138700608,
+   "cumulative_cost_usd": 4.138701,
+   "input_tokens": 519,
+   "output_tokens": 0,
+   "stage": "demo",
+   "agent_role": "skeptic",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11833,
+   "ts": "2026-12-01T02:30:51.371Z",
+   "cost_nusd": 602400,
+   "cumulative_cost_nusd": 4139303008,
+   "cumulative_cost_usd": 4.139303,
+   "input_tokens": 799,
+   "output_tokens": 1045,
+   "stage": "demo",
+   "agent_role": "skeptic",
+   "outcome": "ok"
+  },
+  {
+   "seq": 11834,
+   "ts": "2026-12-01T02:30:52.497Z",
+   "cost_nusd": 274600,
+   "cumulative_cost_nusd": 4139577608,
+   "cumulative_cost_usd": 4.139578,
+   "input_tokens": 431,
+   "output_tokens": 463,
+   "stage": "demo",
+   "agent_role": "handoff",
+   "outcome": "ok"
   }
  ],
  "source": {
   "trace": "traces/calls.jsonl",
-  "sha256": "314b0f23f058b49ce9e09599b48e4ca8683a59a55df318a90824490fb4bb9198",
-  "generated_at": "2026-11-28T02:02:40Z"
+  "sha256": "352b036193e3cdacca04e972fa97550095fedc70b0b0e2d6a88e5ea82d78ffe1",
+  "generated_at": "2026-12-01T22:52:16Z"
  }
 }

@@ -215,51 +215,51 @@ The block below is generated from the ledger by `scripts/render_budget_readme.py
 
 | Metric | Value |
 |---|---|
-| Total spent | **$4.1362** of the $10.00 limit |
-| Hard cap enforced in code | $9.00 (headroom **$4.8638**) |
-| Ember calls recorded | 11,823 (0 over their reservation) |
+| Total spent | **$4.1396** of the $10.00 limit |
+| Hard cap enforced in code | $9.00 (headroom **$4.8604**) |
+| Ember calls recorded | 11,834 (0 over their reservation) |
 | Items screened | 7,516 |
-| Cost per item | $0.000550 |
-| Cost per 1,000 items | $0.5502 |
-| Projected monthly cost, small business (3,000 emails) | $1.6507 |
-| Prompt-cache hit rate | 45.9% of 17,209,442 input tokens |
+| Cost per item | $0.000551 |
+| Cost per 1,000 items | $0.5507 |
+| Projected monthly cost, small business (3,000 emails) | $1.6520 |
+| Prompt-cache hit rate | 45.9% of 17,224,377 input tokens |
 | Saved by prompt caching | $0.7590 |
 | Reasoning share of output tokens | 66.4% |
-| Last reconciliation with Meta's Usage page | 2026-11-28: Meta $3.21, ledger $4.1362 (ledger >= Meta) |
+| Last reconciliation with Meta's Usage page | 2026-12-01: Meta $3.1665, ledger $4.1396 (ledger >= Meta) |
 
 | Stage | Limit | Spent | Open | Remaining |
 |---|---:|---:|---:|---:|
 | dev | $1.50 | $0.0062 | $0.00 | $1.4938 |
 | eval | $1.50 | $0.4455 | $0.00 | $1.0545 |
 | scale | $4.00 | $3.5370 | $0.00 | $0.4630 |
-| demo | $0.75 | $0.1447 | $0.00 | $0.6053 |
+| demo | $0.75 | $0.1481 | $0.00 | $0.6019 |
 | reserve | $1.25 | $0.0028 | $0.00 | $1.2472 |
 
 | Input kind | Spent |
 |---|---:|
-| audio | $0.1122 |
+| audio | $0.1143 |
 | email | $2.9716 |
 | image | $0.9195 |
-| pdf | $0.1016 |
-| text | $0.0208 |
+| pdf | $0.1027 |
+| text | $0.0211 |
 | video | $0.0104 |
 
 | Agent role | Spent |
 |---|---:|
 | cache_probe | $0.0006 |
-| coordinator | $2.0098 |
-| document | $1.3623 |
-| handoff | $0.0050 |
+| coordinator | $2.0106 |
+| document | $1.3629 |
+| handoff | $0.0053 |
 | identity | $0.0092 |
-| risk | $0.6135 |
-| skeptic | $0.0826 |
+| risk | $0.6139 |
+| skeptic | $0.0832 |
 | smoke | $0.000025 |
 | video | $0.0028 |
-| voicemail | $0.0503 |
+| voicemail | $0.0508 |
 
 ![Cumulative Ember spend against the $9.00 hard cap](docs/assets/budget-chart.svg)
 
-Ledger as of: 2026-11-27T13:24:14.706Z. Full per-call trace: `traces/calls.jsonl`.
+Ledger as of: 2026-12-01T02:30:52.497Z. Full per-call trace: `traces/calls.jsonl`.
 <!-- budget:end -->
 
 ## Data and licenses
