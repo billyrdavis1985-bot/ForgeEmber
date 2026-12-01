@@ -240,7 +240,7 @@ function segments(out) {
         fit(2.2, 3.0, T("audio", "", { nth: 1 }), 0.5, 1.6),
         spot(3, 9, T("audio", "", { nth: 1 })),
         { kind: "media", at: [3, 9], target: T("audio", "", { nth: 1 }), from: 7.3 },
-        { kind: "caption", at: [3.15, 9], label: "Voicemail", text: `“${VM_QUOTE}”` },
+        { kind: "caption", at: [3.15, 9], label: "The real voicemail Ember screened · a synthetic test voice", text: `“${VM_QUOTE}”` },
         fit(9, 10.4, T("p", "What Ember heard", { nth: 1 }), 0.92, 1.5),
         spot(10.5, 14.2, T("p", "Sam Pryor")),
         mark(10.5, 14.2, phrase("p", "Sam Pryor", "a recording is a claim, never proof")),
@@ -440,6 +440,9 @@ const VOICEMAIL = {
   at: 3,
   from: 7.3,
   seconds: 6,
+  // The fixture was spoken by espeak-ng at 16 kHz: kept as it is (it is what Ember heard), only
+  // made easier to follow on playback: rumble cut, the speech band lifted, peaks held under 0 dB.
+  clarity: "highpass=f=150,equalizer=f=2500:t=q:w=1:g=4,volume=2dB,alimiter=limit=0.89",
 };
 
 // ----------------------------------------------------------------------------- in the page
@@ -1047,7 +1050,7 @@ async function main() {
     "-y", "-loglevel", "error", "-i", silent,
     "-ss", String(VOICEMAIL.from), "-t", String(VOICEMAIL.seconds), "-i", VOICEMAIL.file,
     "-filter_complex",
-    `[1:a]afade=t=in:d=0.3,afade=t=out:st=${VOICEMAIL.seconds - 0.5}:d=0.5,adelay=${vmStart * 1000}|${vmStart * 1000},apad[a]`,
+    `[1:a]${VOICEMAIL.clarity},afade=t=in:d=0.3,afade=t=out:st=${VOICEMAIL.seconds - 0.5}:d=0.5,adelay=${vmStart * 1000}|${vmStart * 1000},apad[a]`,
     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", String(start), full,
   ]);
   fs.rmSync(list);

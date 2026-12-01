@@ -24,7 +24,7 @@ Measured on recorded live runs with `muse-ember-1.0`; each row links to its evid
 | **Against a classic spam filter** | Same emails, SpamAssassin 4.0 with its default rules (offline): it flagged 0 of 17 emails that needed a person's check (11 fraud attempts, 6 genuine but unusual requests); ForgeEmber flagged all 17. Real phishing: 20.2% vs 96.6% | [`traces/baseline/`](traces/baseline/) |
 | **Budget** | $4.14 of a $9.00 hard cap enforced in code (the event's limit is $10). Every call is one line in the trace; reconciled with Meta's Usage page on Nov 28, ledger above Meta as required | [Budget & Trace](#budget--trace) |
 
-**Limits, stated up front:** the 3,000 benign emails in the scale run are synthetic (9 templates); the ordinary-mail and attack sets were written by us, with labels fixed before running; Gate A's routing prompt was revised after seeing earlier failures, so its routing score isn't a blind test. Details in [Results](#results).
+**Limits, stated up front:** the 3,000 benign emails in the scale run are synthetic (9 templates); the ordinary-mail and attack sets were written by us, with labels fixed before running; the voicemails, including the one in the video, are spoken by a synthetic voice (espeak-ng), so real phone audio, with accents and line noise, is still untested; Gate A's routing prompt was revised after seeing earlier failures, so its routing score isn't a blind test. Details in [Results](#results).
 
 ## Hackathon fit
 
