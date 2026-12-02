@@ -22,9 +22,9 @@ Measured on recorded live runs with `muse-ember-1.0`; each row links to its evid
 | **Labeled fixtures (Gate A)** | 25 of 25 right on risk and held actions, including fraud by voicemail, a fake vendor caught through a tool call and a bank change in a screen recording; routing 100%, fields 94.6% | [`traces/eval/`](traces/eval/) |
 | **What it costs a business** | About $0.50 a month for 20 items a day (our assumption), at the measured $0.0008 per message | [`traces/ordinary/`](traces/ordinary/) |
 | **Against a classic spam filter** | Same emails, SpamAssassin 4.0 with its default rules (offline): it flagged 0 of 17 emails that needed a person's check (11 fraud attempts, 6 genuine but unusual requests); ForgeEmber flagged all 17. Real phishing: 20.2% vs 96.6% | [`traces/baseline/`](traces/baseline/) |
-| **Budget** | $4.14 of a $9.00 hard cap enforced in code (the event's limit is $10). Every call is one line in the trace; reconciled with Meta's Usage page on Nov 28, ledger above Meta as required | [Budget & Trace](#budget--trace) |
+| **Budget** | $4.14 of a $9.00 hard cap enforced in code (the event's limit is $10). Every call is one line in the trace; Meta's own usage export matches it token for token, and the ledger stays above Meta as required | [Budget & Trace](#budget--trace) |
 
-**Limits, stated up front:** the 3,000 benign emails in the scale run are synthetic (9 templates); the ordinary-mail and attack sets were written by us, with labels fixed before running; Gate A's routing prompt was revised after seeing earlier failures, so its routing score isn't a blind test. Details in [Results](#results).
+**Limits, stated up front:** the 3,000 benign emails in the scale run are synthetic (9 templates); the ordinary-mail and attack sets were written by us, with labels fixed before running; the voicemails, including the one in the video, are spoken by a synthetic voice (espeak-ng), so real phone audio, with accents and line noise, is still untested; Gate A's routing prompt was revised after seeing earlier failures, so its routing score isn't a blind test. Details in [Results](#results).
 
 ## Hackathon fit
 
@@ -206,7 +206,7 @@ The event allows $10 of Meta Model API spend, and going over it disqualifies us.
 - **Every call is one line** in [`traces/calls.jsonl`](traces/calls.jsonl), with tokens (input, cached, output, reasoning), cost, prompt version and sha256, input kind, item id, outcome, latency and the API response id. No secrets, enforced by a pattern check.
 - **Reconciled against Meta's own Usage page** with `forgeember budget reconcile`. The ledger must never come in under Meta's bill.
 
-**Proof of usage, and why Meta's Spend card shows $0.00.** This account's usage is paid from existing credit on the account (the event's credit was requested but not received), so Meta's Usage page shows Spend $0.00: that card counts billed charges, not usage. Meta's own token counts for Nov 23–27, filtered to Muse Ember (the same scope as our trace), are 16.9M input tokens (46.8% cached), 4.5M output tokens and 11.4k requests, which is **$3.15–3.21 at Muse Ember's list prices** (the range covers the page's rounding). The page's all-models view shows no Muse Spark usage (our Muse Code sessions) counting toward the limit, so these Ember figures are the whole of it. The usage recorded in our trace prices at $3.19, inside that range. The ledger is higher ($4.14 when reconciled on Nov 28) by design: it keeps each failed call's worst-case reservation as spent. The $10 limit and the $9.00 cap in code apply whichever credit pays.
+**Proof of usage, and why Meta's Spend card shows $0.00.** This account's usage is paid from existing credit on the account (the event's credit was requested but not received), so Meta's Usage page shows Spend $0.00: that card counts billed charges, not usage. Meta's own usage export for Nov 23–30, filtered to Muse Ember ([screenshot](docs/assets/meta-usage.png), [CSV](traces/meta-usage-export.csv)), **matches our trace token for token**: 16,905,705 input tokens (7,906,052 cached), 4,469,694 output tokens and 11,386 requests, which are our 11,377 completed and 9 incomplete model calls (the 89 that failed or were refused weren't billed). At Muse Ember's list prices that is **$3.1664**. The page's all-models view showed no Muse Spark usage (our Muse Code sessions) counting toward the limit when checked on Nov 29, so these Ember figures are the whole of it. The ledger is higher ($4.1396, reconciled on Dec 1) by design: it keeps each failed call's worst-case reservation as spent, and it also prices the 359 token-count calls, which Meta's export doesn't count. The $10 limit and the $9.00 cap in code apply whichever credit pays.
 
 The block below is generated from the ledger by `scripts/render_budget_readme.py`. CI fails if it drifts from the committed snapshot and trace.
 
@@ -215,51 +215,51 @@ The block below is generated from the ledger by `scripts/render_budget_readme.py
 
 | Metric | Value |
 |---|---|
-| Total spent | **$4.1362** of the $10.00 limit |
-| Hard cap enforced in code | $9.00 (headroom **$4.8638**) |
-| Ember calls recorded | 11,823 (0 over their reservation) |
+| Total spent | **$4.1396** of the $10.00 limit |
+| Hard cap enforced in code | $9.00 (headroom **$4.8604**) |
+| Ember calls recorded | 11,834 (0 over their reservation) |
 | Items screened | 7,516 |
-| Cost per item | $0.000550 |
-| Cost per 1,000 items | $0.5502 |
-| Projected monthly cost, small business (3,000 emails) | $1.6507 |
-| Prompt-cache hit rate | 45.9% of 17,209,442 input tokens |
+| Cost per item | $0.000551 |
+| Cost per 1,000 items | $0.5507 |
+| Projected monthly cost, small business (3,000 emails) | $1.6520 |
+| Prompt-cache hit rate | 45.9% of 17,224,377 input tokens |
 | Saved by prompt caching | $0.7590 |
 | Reasoning share of output tokens | 66.4% |
-| Last reconciliation with Meta's Usage page | 2026-11-28: Meta $3.21, ledger $4.1362 (ledger >= Meta) |
+| Last reconciliation with Meta's Usage page | 2026-12-01: Meta $3.1665, ledger $4.1396 (ledger >= Meta) |
 
 | Stage | Limit | Spent | Open | Remaining |
 |---|---:|---:|---:|---:|
 | dev | $1.50 | $0.0062 | $0.00 | $1.4938 |
 | eval | $1.50 | $0.4455 | $0.00 | $1.0545 |
 | scale | $4.00 | $3.5370 | $0.00 | $0.4630 |
-| demo | $0.75 | $0.1447 | $0.00 | $0.6053 |
+| demo | $0.75 | $0.1481 | $0.00 | $0.6019 |
 | reserve | $1.25 | $0.0028 | $0.00 | $1.2472 |
 
 | Input kind | Spent |
 |---|---:|
-| audio | $0.1122 |
+| audio | $0.1143 |
 | email | $2.9716 |
 | image | $0.9195 |
-| pdf | $0.1016 |
-| text | $0.0208 |
+| pdf | $0.1027 |
+| text | $0.0211 |
 | video | $0.0104 |
 
 | Agent role | Spent |
 |---|---:|
 | cache_probe | $0.0006 |
-| coordinator | $2.0098 |
-| document | $1.3623 |
-| handoff | $0.0050 |
+| coordinator | $2.0106 |
+| document | $1.3629 |
+| handoff | $0.0053 |
 | identity | $0.0092 |
-| risk | $0.6135 |
-| skeptic | $0.0826 |
+| risk | $0.6139 |
+| skeptic | $0.0832 |
 | smoke | $0.000025 |
 | video | $0.0028 |
-| voicemail | $0.0503 |
+| voicemail | $0.0508 |
 
 ![Cumulative Ember spend against the $9.00 hard cap](docs/assets/budget-chart.svg)
 
-Ledger as of: 2026-11-27T13:24:14.706Z. Full per-call trace: `traces/calls.jsonl`.
+Ledger as of: 2026-12-01T02:30:52.497Z. Full per-call trace: `traces/calls.jsonl`.
 <!-- budget:end -->
 
 ## Data and licenses

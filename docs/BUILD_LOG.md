@@ -640,3 +640,17 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **YouTube (Billy decided):** the video goes on YouTube, with the captions as a caption track rather than burned in, because burned-in captions covered detail at the bottom of the frame in the dry run. SUBMISSION.md now has the upload steps, title, description and chapters.
 - **Preflight rehearsal:** in a scratch copy, with placeholders for the four Dec 1 items (a youtu.be link, the total, a PNG, a JSON trajectory), all 11 checks pass. Nothing from it was committed.
 - **Spend:** none.
+
+---
+
+## 2026-12-01: the live demo steps, the voice, and proof of usage
+
+**Who:** Billy ran the live steps; Claude built the video and the evidence from them.
+
+- **Live screens (demo stage):** inv-007, then vm-005, into a fresh hold queue. The voicemail linked to hold #1 (invoice MVC-1047) and turned it HIGH, "check first". 11 calls: 7 model calls and 4 token-count calls, $0.0034. A first attempt the evening before recorded no calls: that checkout was still on the Nov 28 code, so it was brought up to date (`d402c00`, 574 tests) before the screens ran.
+- **Console capture for segment 7:** approving hold #1 with no note was refused; with the note "Called the number on file" it was approved; the bank change was rejected. The recording ran 36 s. The video keeps three real stretches and cuts the waits between them to fit the 14 s slot; each action plays in real time.
+- **Narration:** openai.fm's Alloy voice, read from `narration.json` in three takes, cut into the 13 lines by matching each phrase between pauses to its clause in the script. An earlier set made with a basic offline synthesizer (Flite) was too mechanical and was not used.
+- **The voicemail in the video:** its fixture was spoken by espeak-ng, and that file is what Ember screened, so it stays. Its caption now says so ("the real voicemail Ember screened, a synthetic test voice"), playback gets a clarity filter only, and the README's limits say the voicemails are synthetic and real phone audio is untested.
+- **Proof of usage:** Meta's Usage page, filtered to Muse Ember, and its CSV export for Nov 23-30 (`docs/assets/meta-usage.png`, `traces/meta-usage-export.csv`). The export matches our trace token for token: 16,905,705 input (7,906,052 cached) and 4,469,694 output tokens, 11,386 requests (our 11,377 completed and 9 incomplete model calls). That is $3.1664 at list prices; reconciled on Dec 1 at $3.1665 against a ledger of $4.1396.
+- **Muse Code trajectory:** `traces/muse-code-trajectory.json` is Spark's build session of Nov 26-27 (one session, 474 steps). Its terminal had closed, so it was exported afterwards from the checkout it ran in and pushed by Spark on its own branch. It was scanned twice before merging: `check_secrets.py`, and a sweep for keys, tokens, auth headers and emails. Its long strings are IDs and Muse Code's encrypted reasoning.
+- **Spend:** $0.0034 today. Total $4.1396 of the $9.00 cap.

@@ -2,36 +2,36 @@
   "budget": {
     "by_agent_role_nusd": {
       "cache_probe": 628308,
-      "coordinator": 2009790560,
-      "document": 1362259240,
-      "handoff": 5039400,
+      "coordinator": 2010569460,
+      "document": 1362941840,
+      "handoff": 5314000,
       "identity": 9247912,
-      "risk": 613483624,
-      "skeptic": 82590928,
+      "risk": 613948424,
+      "skeptic": 83245228,
       "smoke": 25100,
       "video": 2834992,
-      "voicemail": 50299044
+      "voicemail": 50822344
     },
     "by_input_kind_nusd": {
-      "audio": 112223620,
+      "audio": 114250620,
       "email": 2971617664,
       "image": 919545088,
-      "pdf": 101610372,
-      "text": 20801056,
+      "pdf": 102687272,
+      "text": 21075656,
       "video": 10401308
     },
     "by_outcome_calls": {
       "failed": 79,
       "incomplete": 9,
-      "ok": 11725,
+      "ok": 11736,
       "rejected": 10
     },
     "cache_savings_nusd": 758980992,
     "cached_input_tokens": 7906052,
     "calls_open": 0,
-    "calls_settled": 11823,
+    "calls_settled": 11834,
     "cap_nusd": 9000000000,
-    "cost_per_item_nusd": "550232.265",
+    "cost_per_item_nusd": "550681.772",
     "cumulative": [
       [
         "2026-11-23T23:15:31.716Z",
@@ -47324,28 +47324,72 @@
       [
         "2026-11-27T13:24:14.706Z",
         4136199108
+      ],
+      [
+        "2026-12-01T02:30:29.814Z",
+        4136593408
+      ],
+      [
+        "2026-12-01T02:30:33.618Z",
+        4137276008
+      ],
+      [
+        "2026-12-01T02:30:40.292Z",
+        4137371808
+      ],
+      [
+        "2026-12-01T02:30:42.149Z",
+        4137660608
+      ],
+      [
+        "2026-12-01T02:30:42.733Z",
+        4137758508
+      ],
+      [
+        "2026-12-01T02:30:45.376Z",
+        4138183908
+      ],
+      [
+        "2026-12-01T02:30:45.960Z",
+        4138246308
+      ],
+      [
+        "2026-12-01T02:30:47.833Z",
+        4138648708
+      ],
+      [
+        "2026-12-01T02:30:48.435Z",
+        4138700608
+      ],
+      [
+        "2026-12-01T02:30:51.371Z",
+        4139303008
+      ],
+      [
+        "2026-12-01T02:30:52.497Z",
+        4139577608
       ]
     ],
     "first_ts": "2026-11-23T23:15:31.716Z",
     "grant_nusd": 10000000000,
-    "headroom_to_cap_nusd": 4863800892,
-    "input_tokens": 17209442,
-    "item_spend_nusd": 4135545700,
+    "headroom_to_cap_nusd": 4860422392,
+    "input_tokens": 17224377,
+    "item_spend_nusd": 4138924200,
     "items": 7516,
     "last_reconciliation": {
-      "difference_nusd": 926199108,
-      "ledger_total_nusd": 4136199108,
-      "meta_total_nusd": 3210000000,
-      "ts": "2026-11-28T00:45:52.387Z"
+      "difference_nusd": 973077608,
+      "ledger_total_nusd": 4139577608,
+      "meta_total_nusd": 3166500000,
+      "ts": "2026-12-01T22:51:53.953Z"
     },
-    "last_ts": "2026-11-27T13:24:14.706Z",
+    "last_ts": "2026-12-01T02:30:52.497Z",
     "open_nusd": 0,
-    "output_tokens": 4465924,
+    "output_tokens": 4469694,
     "overruns": 0,
-    "projected_monthly_nusd_3000_items": 1650696794,
-    "reasoning_tokens": 2966125,
+    "projected_monthly_nusd_3000_items": 1652045317,
+    "reasoning_tokens": 2968763,
     "schema": "forgeember.budget-snapshot.v1",
-    "spent_nusd": 4136199108,
+    "spent_nusd": 4139577608,
     "stages": [
       {
         "limit_nusd": 1500000000,
@@ -47368,7 +47412,7 @@
       {
         "limit_nusd": 750000000,
         "open_nusd": 0,
-        "spent_nusd": 144723156,
+        "spent_nusd": 148101656,
         "stage": "demo"
       },
       {
@@ -47400,6 +47444,15 @@
       "period_end": "2026-11-27",
       "period_start": "2026-11-23",
       "ts": "2026-11-28T00:45:52.387Z"
+    },
+    {
+      "difference_nusd": 973077608,
+      "ledger_total_nusd": 4139577608,
+      "meta_total_nusd": 3166500000,
+      "note": "Meta Usage CSV export, Nov 23-30: 7,906,052 cached + 8,999,653 uncached input, 4,469,694 output, 11,386 requests, priced at list rates",
+      "period_end": "2026-11-30",
+      "period_start": "2026-11-23",
+      "ts": "2026-12-01T22:51:53.953Z"
     }
   ],
   "schema": "forgeember.submission-summary.v1"

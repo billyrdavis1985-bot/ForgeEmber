@@ -37,6 +37,11 @@ CAPTION_STYLE = (
     "FontName=DejaVu Sans,FontSize=11,PrimaryColour=&H00FFFFFF,BackColour=&H33141412,"
     "OutlineColour=&H33141412,BorderStyle=3,Outline=5,Shadow=0,MarginV=14,Alignment=2"
 )
+# Every input is brought to 48 kHz stereo before mixing. Without it the mix takes the footage's
+# format, the 16 kHz mono voicemail excerpt, and the narration loses everything above 8 kHz.
+AUDIO_FORMAT = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
+# YouTube turns loud videos down to about -14 LUFS but never turns quiet ones up: normalize to it.
+LOUDNESS = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
 X264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-g", "30", "-pix_fmt", "yuv420p"]
 
 
@@ -142,9 +147,13 @@ def main(argv: list[str] | None = None) -> int:
     for i, (f, start, _, _) in enumerate(lines, start=1):
         inputs += ["-i", str(f)]
         ms = round(start * 1000)
-        chains.append(f"[{i}:a]aresample=48000,adelay={ms}|{ms}[v{i}]")
+        chains.append(f"[{i}:a]{AUDIO_FORMAT},adelay={ms}|{ms}[v{i}]")
         labels.append(f"[v{i}]")
-    mix = f"[0:a]{''.join(labels)}amix=inputs={len(lines) + 1}:normalize=0:duration=first[a]"
+    chains.append(f"[0:a]{AUDIO_FORMAT}[f]")
+    mix = (
+        f"[f]{''.join(labels)}amix=inputs={len(lines) + 1}:normalize=0:duration=first,"
+        f"{LOUDNESS}[a]"
+    )
     narration = json.loads(NARRATION.read_text())["lines"]
     missing = [f.stem for f, *_ in lines if f.stem not in narration]
     if missing:
@@ -160,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join([*chains, mix]),
          "-map", "0:v", "-map", "[a]", *video, "-c:a", "aac", "-b:a", "192k",
-         "-movflags", "+faststart", "-t", str(total), str(args.out)],
+         "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", str(total), str(args.out)],
         check=True,
     )  # fmt: skip
     got = duration(args.out)
