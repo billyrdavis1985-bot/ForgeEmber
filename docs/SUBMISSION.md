@@ -132,7 +132,7 @@ Upload early on Dec 1, not at the deadline: YouTube makes a low-resolution versi
 
 1. **Upload** `forgeember-3min.mp4`. Visibility: **Public**: the rules require a public, accessible video. Audience: not made for kids. Video language: English.
 2. **Captions:** in YouTube Studio, the video's Subtitles section → English → upload file, with timing → `forgeember-3min.srt`. Without it, YouTube's automatic captions would garble the numbers.
-3. **Title:** `ForgeEmber: Ember proposes, code decides, a person acts (3-minute demo)`
+3. **Title:** `ForgeEmber`
 4. **Description.** The timestamps become the player's chapter markers. YouTube needs the first at 0:00 and each chapter at least 10 s long, so the 6-second end card shares the budget chapter. If the rendered clip stands in for the live console, the 1:34 chapter drops "(live)".
 
    ```text

@@ -1,5 +1,11 @@
 # ForgeEmber
 
+[![Replay every decision](https://img.shields.io/badge/replay-every_decision,_no_key-e8590c)](https://billyrdavis1985-bot.github.io/ForgeEmber/)
+[![CI](https://github.com/billyrdavis1985-bot/ForgeEmber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/billyrdavis1985-bot/ForgeEmber/actions/workflows/ci.yml)
+[![Built on Muse Ember](https://img.shields.io/badge/built_on-muse--ember--1.0-0866ff)](#meta-tooling-and-the-job-each-piece-does)
+[![Spend](https://img.shields.io/badge/spend-%244.14_of_a_%249.00_cap-2e7d32)](#budget--trace)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+
 **ForgeEmber screens every email, invoice, receipt photo, voicemail and screen recording a small business receives, for a fraction of a cent each, and holds every payment and bank-detail change for a person, with a concrete next step.**
 
 Small businesses lose money to invoice fraud, "our bank details have changed" messages and fake calls from the boss. They have no security team, and checking every item by hand is too slow. ForgeEmber checks all of it, on Muse Ember.
