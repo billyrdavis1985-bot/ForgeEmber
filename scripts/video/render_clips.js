@@ -160,6 +160,7 @@ function segment(num, name, seconds, spec) {
     seconds,
     parts,
     chip: spec.chip,
+    grade: spec.grade,
     wipeIn: spec.wipeIn !== false,
     wipeOut: spec.wipeOut !== false,
   };
@@ -175,6 +176,8 @@ function segments(out) {
     segment("01", "cold-open", 10, {
       url: CASE,
       wipeIn: false,
+      // Lift the shadows of the dark, blurred opening (Billy's v6 review): highlights stay put.
+      grade: "eq=gamma=1.19",
       actions: [
         cam(0, 0, H("1 · The invoice arrives"), { offset: 40 }),
         { kind: "drift", at: [0, 10], zoom: 0.1 },
@@ -934,8 +937,9 @@ async function renderPart(context, part, seg, frameDir, startIndex, stats) {
 // A keyframe every second, so any editor can cut and seek anywhere cleanly.
 const X264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-g", String(FPS), "-pix_fmt", "yuv420p", "-r", String(FPS)];
 
-function encode(frameDir, out) {
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frameDir, "%05d.png"), ...X264, out]);
+function encode(frameDir, out, grade) {
+  const vf = grade ? ["-vf", grade] : [];
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frameDir, "%05d.png"), ...vf, ...X264, out]);
 }
 
 function duration(file) {
@@ -1027,7 +1031,7 @@ async function main() {
     seg.parts.forEach((p, i) => Object.assign(p, { first: i === 0, last: i === seg.parts.length - 1 }));
     for (const part of seg.parts) index = await renderPart(context, part, seg, frameDir, index, stats);
     const mp4 = path.join(out, entry.file);
-    encode(frameDir, mp4);
+    encode(frameDir, mp4, seg.grade);
     fs.rmSync(frameDir, { recursive: true, force: true });
     entry.measured = duration(mp4);
     console.log(`${seg.name}: ${index} frames (${stats.captured} captured, ${stats.unsettled} unsettled), ${entry.measured.toFixed(3)} s`);
