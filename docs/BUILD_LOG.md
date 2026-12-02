@@ -664,3 +664,4 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Preflight:** 11 of 11.
 - **CI:** red on `main` from the loudness commit (`12e6cd1`) until this fix: that edit to `mix_voice.py` passed `ruff check` but not `ruff format --check`, which CI also runs. Reformatted; every CI step now runs locally before a push.
 - **Spend:** none. Total $4.1396 of the $9.00 cap.
+- **Submitted** to the hackathon form on Dec 2, from `main` at `3be8258` (preflight 11 of 11, CI green).

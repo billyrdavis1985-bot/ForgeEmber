@@ -8,11 +8,11 @@ What goes into the hackathon form, and the script for the 3-minute video. The ch
 
 **Tagline:** Screens every email, invoice, receipt photo, voicemail and screen recording a small business receives, for a fraction of a cent each. Ember proposes; code decides.
 
-**Short description (about 60 words):**
+**Short description (72 words, 448 characters):**
 
 > ForgeEmber screens every email, invoice, receipt photo, voicemail and screen recording a small business receives with Muse Ember, for a fraction of a cent each. Ember proposes and code decides: every claim quotes its source, code checks it against the source and the business's own records, and payments or bank-detail changes are always held for a person. 6,458 emails screened for $1.75; 998 real receipt photos read with 98.7% of totals correct.
 
-**Long description (about 430 words):**
+**Long description (436 words, about 2,600 characters):**
 
 > **The problem.** Small businesses lose money to invoice fraud, "our bank details have changed" emails and fake calls from the boss. They have no security team, checking every item by hand is too slow, and a frontier model on every item has been too expensive.
 >
