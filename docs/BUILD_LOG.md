@@ -654,3 +654,12 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Proof of usage:** Meta's Usage page, filtered to Muse Ember, and its CSV export for Nov 23-30 (`docs/assets/meta-usage.png`, `traces/meta-usage-export.csv`). The export matches our trace token for token: 16,905,705 input (7,906,052 cached) and 4,469,694 output tokens, 11,386 requests (our 11,377 completed and 9 incomplete model calls). That is $3.1664 at list prices; reconciled on Dec 1 at $3.1665 against a ledger of $4.1396.
 - **Muse Code trajectory:** `traces/muse-code-trajectory.json` is Spark's build session of Nov 26-27 (one session, 474 steps). Its terminal had closed, so it was exported afterwards from the checkout it ran in and pushed by Spark on its own branch. It was scanned twice before merging: `check_secrets.py`, and a sweep for keys, tokens, auth headers and emails. Its long strings are IDs and Muse Code's encrypted reasoning.
 - **Spend:** $0.0034 today. Total $4.1396 of the $9.00 cap.
+
+---
+
+## 2026-12-02: submitted
+
+- **Video:** https://youtu.be/1tsnWYpzJvY (Public, captions from `forgeember-3min.srt`, chapters in the description). The master was rebuilt after Billy's v6 review: the cold open lifted (gamma 1.19), the mix at 48 kHz stereo (it had taken the 16 kHz voicemail's format) and normalized to -14 LUFS.
+- **README:** the video link and a badge row (video, replay, CI, Muse Ember, spend, license).
+- **Preflight:** 11 of 11.
+- **Spend:** none. Total $4.1396 of the $9.00 cap.

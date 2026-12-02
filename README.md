@@ -1,12 +1,19 @@
 # ForgeEmber
 
+[![Demo video](https://img.shields.io/badge/demo-3--minute_video-ff0000?logo=youtube&logoColor=white)](https://youtu.be/1tsnWYpzJvY)
+[![Replay every decision](https://img.shields.io/badge/replay-every_decision,_no_key-e8590c)](https://billyrdavis1985-bot.github.io/ForgeEmber/)
+[![CI](https://github.com/billyrdavis1985-bot/ForgeEmber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/billyrdavis1985-bot/ForgeEmber/actions/workflows/ci.yml)
+[![Built on Muse Ember](https://img.shields.io/badge/built_on-muse--ember--1.0-0866ff)](#meta-tooling-and-the-job-each-piece-does)
+[![Spend](https://img.shields.io/badge/spend-%244.14_of_a_%249.00_cap-2e7d32)](#budget--trace)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+
 **ForgeEmber screens every email, invoice, receipt photo, voicemail and screen recording a small business receives, for a fraction of a cent each, and holds every payment and bank-detail change for a person, with a concrete next step.**
 
 Small businesses lose money to invoice fraud, "our bank details have changed" messages and fake calls from the boss. They have no security team, and checking every item by hand is too slow. ForgeEmber checks all of it, on Muse Ember.
 
 > **Ember proposes; code decides; a person acts.** Ember reads, listens and proposes. Deterministic code verifies every claim against the source and the business's own records, and only `policy.py` decides. Payments, bank-detail changes, outside sends and deletions are always held, never executed.
 
-**▶ Start here: [Invoice MVC-1047, start to finish](https://billyrdavis1985-bot.github.io/ForgeEmber/cases/invoice-1047.html)**, a two-minute keyless replay of a recorded live run · [every decision trail and the budget evidence](https://billyrdavis1985-bot.github.io/ForgeEmber/) (also in [`site/`](site/index.html)) · demo video: _link goes here on Dec 1_
+**▶ Start here: [Invoice MVC-1047, start to finish](https://billyrdavis1985-bot.github.io/ForgeEmber/cases/invoice-1047.html)**, a two-minute keyless replay of a recorded live run · [every decision trail and the budget evidence](https://billyrdavis1985-bot.github.io/ForgeEmber/) (also in [`site/`](site/index.html)) · demo video: [ForgeEmber in 3 minutes](https://youtu.be/1tsnWYpzJvY)
 
 ## Results at a glance
 
