@@ -662,4 +662,5 @@ Stroke-color text modes, CTM-scaled font sizes and form XObjects in the PDF scan
 - **Video:** https://youtu.be/1tsnWYpzJvY (Public, captions from `forgeember-3min.srt`, chapters in the description). The master was rebuilt after Billy's v6 review: the cold open lifted (gamma 1.19), the mix at 48 kHz stereo (it had taken the 16 kHz voicemail's format) and normalized to -14 LUFS.
 - **README:** the video link and a badge row (video, replay, CI, Muse Ember, spend, license).
 - **Preflight:** 11 of 11.
+- **CI:** red on `main` from the loudness commit (`12e6cd1`) until this fix: that edit to `mix_voice.py` passed `ruff check` but not `ruff format --check`, which CI also runs. Reformatted; every CI step now runs locally before a push.
 - **Spend:** none. Total $4.1396 of the $9.00 cap.
