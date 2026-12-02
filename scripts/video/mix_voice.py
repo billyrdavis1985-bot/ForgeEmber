@@ -151,8 +151,7 @@ def main(argv: list[str] | None = None) -> int:
         labels.append(f"[v{i}]")
     chains.append(f"[0:a]{AUDIO_FORMAT}[f]")
     mix = (
-        f"[f]{''.join(labels)}amix=inputs={len(lines) + 1}:normalize=0:duration=first,"
-        f"{LOUDNESS}[a]"
+        f"[f]{''.join(labels)}amix=inputs={len(lines) + 1}:normalize=0:duration=first,{LOUDNESS}[a]"
     )
     narration = json.loads(NARRATION.read_text())["lines"]
     missing = [f.stem for f, *_ in lines if f.stem not in narration]
