@@ -283,11 +283,11 @@ Built solo by Billy Davis during the Meta Muse Ember Hackathon (Nov 23–Dec 2, 
 
 ## About the builder
 
-I'm Billy Davis, founder of Hudson Forge Technologies. I built ForgeEmber in the hours around my job, my kids, building my business and my studies, including Andrew Ng's courses.
+I'm Billy Davis, founder of [Hudson Forge Technology](https://hudsonforgetechnology.com). I built ForgeEmber in the hours around my job, my kids, building my business and my studies, including Andrew Ng's courses.
 
 Building in those hours is why ForgeEmber works the way it does: small steps, every claim checked against evidence, and nothing spent that isn't tracked. Every headline result above links to the trace or report behind it, so none of it rests on my word.
 
-[GitHub](https://github.com/billyrdavis1985-bot)
+[GitHub](https://github.com/billyrdavis1985-bot) · [LinkedIn](https://www.linkedin.com/in/billy-davis-22bb0b281)
 
 ## License
 
