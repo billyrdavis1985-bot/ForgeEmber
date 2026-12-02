@@ -281,6 +281,14 @@ Every dataset's license is checked at its primary source before download. See [`
 
 Built solo by Billy Davis during the Meta Muse Ember Hackathon (Nov 23–Dec 2, 2026). AI coding assistants: **Muse Code (Muse Spark)** and **Claude (Claude Code)**. Billy approves every plan, holds the API key and merges every pull request. Every line of code was written during the event. Nothing was copied from earlier projects. The session-by-session record is in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).
 
+## About the builder
+
+I'm Billy Davis, founder of Hudson Forge Technologies. I built ForgeEmber in the hours around my job, my kids, building my business and my studies, including Andrew Ng's courses.
+
+Building in those hours is why ForgeEmber works the way it does: small steps, every claim checked against evidence, and nothing spent that isn't tracked. Every headline result above links to the trace or report behind it, so none of it rests on my word.
+
+[GitHub](https://github.com/billyrdavis1985-bot)
+
 ## License
 
 [MIT](LICENSE)
